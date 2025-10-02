@@ -1,0 +1,3151 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trebound Strategic Blueprint 2025-26</title>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            color: #333;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.6s ease-in-out;
+            background: white;
+            padding: 60px 80px;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: block;
+            opacity: 1;
+            transform: translateX(0);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 40px;
+            margin: -60px -80px 40px -80px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .slide-number {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .slide-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .slide-subtitle {
+            font-size: 20px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .content-section {
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .content-section:nth-child(1) { animation-delay: 0.2s; }
+        .content-section:nth-child(2) { animation-delay: 0.4s; }
+        .content-section:nth-child(3) { animation-delay: 0.6s; }
+        .content-section:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            padding-left: 20px;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 24px;
+            margin: 25px 0 15px 0;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: #555;
+            font-size: 20px;
+            margin: 20px 0 10px 0;
+            font-weight: 600;
+        }
+
+        .priority-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .priority-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .priority-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .priority-icon {
+            width: 35px;
+            height: 35px;
+            background: #667eea;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .metric-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+            margin: 30px 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 20px 0 20px 50px;
+            border-left: 3px solid #667eea;
+            margin-left: 20px;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: -12px;
+            top: 25px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .timeline-month {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        li {
+            margin: 10px 0;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .bullet-point {
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 5px solid #fdcb6e;
+            box-shadow: 0 3px 15px rgba(253, 203, 110, 0.3);
+        }
+
+        .highlight-box h4 {
+            color: #d63031;
+            margin-top: 0;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #ff7675 0%, #d63031 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 3px 15px rgba(214, 48, 49, 0.3);
+        }
+
+        .warning-box h4 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #55efc4 0%, #00b894 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 3px 15px rgba(0, 184, 148, 0.3);
+        }
+
+        .success-box h4 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator-dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        .logo {
+            position: fixed;
+            top: 20px;
+            left: 30px;
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            z-index: 1000;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 25px 0;
+        }
+
+        .column-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 4px solid #764ba2;
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #764ba2;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 18px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        @media print {
+            .navigation, .slide-indicator, .logo {
+                display: none;
+            }
+            .slide {
+                position: relative;
+                page-break-after: always;
+            }
+        }
+
+        .stat-highlight {
+            font-size: 48px;
+            font-weight: 700;
+            color: #667eea;
+            text-align: center;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .roadmap-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #667eea;
+        }
+
+        .roadmap-header {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .revenue-target {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 16px;
+        }
+    </style>
+<style>
+html, body { height: 100%; }
+body { margin: 0; }
+@media print {
+  .slide { position: relative !important; display: block !important; opacity: 1 !important; transform: none !important; }
+}
+</style></head>
+<body>
+<!--<div class="logo">TREBOUND</div>-->
+<div class="presentation-container">
+<!-- SLIDE 1: Title Slide -->
+<div aria-hidden aria-roledescription="slide" class="slide active" data-slide="1" role="group">
+<div class="slide-header">
+<div class="slide-number">STRATEGIC BLUEPRINT 2025-26</div>
+<div class="slide-title">Building the ₹100 Cr Ecosystem</div>
+<div class="slide-subtitle">6-Month Action Plan &amp; Strategic Roadmap | Partner Meeting Agenda</div>
+</div>
+<div class="content-section">
+<div class="stat-highlight">₹8 Cr → ₹100 Cr in 36 Months</div>
+</div>
+<div class="metric-grid">
+<div class="metric-card">
+<div class="metric-label">Current Revenue</div>
+<div class="metric-value">₹8 Cr</div>
+</div>
+<div class="metric-card">
+<div class="metric-label">Current Loss</div>
+<div class="metric-value">₹65 L</div>
+</div>
+<div class="metric-card">
+<div class="metric-label">Company Age</div>
+<div class="metric-value">10 Yrs</div>
+</div>
+<div class="metric-card">
+<div class="metric-label">Target Timeline</div>
+<div class="metric-value">36 Mos</div>
+</div>
+</div>
+<div class="highlight-box">
+<h4>Meeting Objectives</h4>
+<ul>
+<li><strong>Align</strong> on strategic priorities and resource allocation</li>
+<li><strong>Establish</strong> clear 6-month milestones and accountability</li>
+<li><strong>Address</strong> financial sustainability and capital needs</li>
+<li><strong>Define</strong> execution roadmap with timelines and targets</li>
+</ul>
+</div>
+</div>
+<!-- SLIDE 2: Immediate Priorities -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="2" role="group">
+<div class="slide-header">
+<div class="slide-number">SECTION 01</div>
+<div class="slide-title">Immediate Priorities</div>
+<div class="slide-subtitle">Critical Actions for Next 6 Months</div>
+</div>
+<div class="content-section">
+<div class="priority-card">
+<div class="priority-title">
+<span class="priority-icon">1</span>
+                        Financial Stabilization &amp; Capital Strategy
+                    </div>
+<ul>
+<li><span class="bullet-point">•</span> Raise ₹50-75 lakhs from Friends &amp; Family by Month 2</li>
+<li><span class="bullet-point">•</span> Create detailed use of funds document with clear allocation</li>
+<li><span class="bullet-point">•</span> Set loan repayment waterfall schedule to reduce EMI burden</li>
+<li><span class="bullet-point">•</span> Establish emergency cash reserve of ₹10 lakhs minimum</li>
+<li><span class="bullet-point">•</span> Implement zero-based budgeting for next 6 months</li>
+<li><span class="bullet-point">•</span> Define capital structure post-FnF round (equity splits, valuations, vesting)</li>
+</ul>
+</div>
+<div class="priority-card">
+<div class="priority-title">
+<span class="priority-icon">2</span>
+                        Revenue &amp; Profitability Path
+                    </div>
+<ul>
+<li><span class="bullet-point">•</span> Achieve No Profit No Loss by FY end (critical milestone)</li>
+<li><span class="bullet-point">•</span> Define monthly burn rate ceiling: ₹5-6 lakhs maximum</li>
+<li><span class="bullet-point">•</span> Set minimum monthly revenue targets per service line</li>
+<li><span class="bullet-point">•</span> Establish cost-per-acquisition benchmarks for each service</li>
+<li><span class="bullet-point">•</span> Create contingency plan if revenue targets missed by 20%</li>
+<li><span class="bullet-point">•</span> Weekly cash flow monitoring and variance analysis</li>
+</ul>
+</div>
+<div class="priority-card">
+<div class="priority-title">
+<span class="priority-icon">3</span>
+                        Product Development Priorities
+                    </div>
+<ul>
+<li><span class="bullet-point">•</span> Trebound+ (TMS) launch - Beta by Month 2, Full rollout Month 4</li>
+<li><span class="bullet-point">•</span> Trebound Academy development - Pilot by Month 4, Launch Month 6</li>
+<li><span class="bullet-point">•</span> Define MVP scope for each product (avoid feature creep)</li>
+<li><span class="bullet-point">•</span> Technology build vs. buy decisions with clear criteria</li>
+<li><span class="bullet-point">•</span> Beta testing timelines with 5-10 pilot clients per product</li>
+</ul>
+</div>
+<div class="priority-card">
+<div class="priority-title">
+<span class="priority-icon">4</span>
+                        Team &amp; Operations
+                    </div>
+<ul>
+<li><span class="bullet-point">•</span> Tech lead hiring + website overhaul completion</li>
+<li><span class="bullet-point">•</span> Smooth MM to Trebound team transitions with clear roles</li>
+<li><span class="bullet-point">•</span> Performance metrics for each team member (OKRs)</li>
+<li><span class="bullet-point">•</span> Hiring plan for next 6 months (must-haves only)</li>
+<li><span class="bullet-point">•</span> Employee retention strategy given cash constraints</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- SLIDE 3: Additional Strategic Priorities -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="3" role="group">
+<div class="slide-header">
+<div class="slide-number">SECTION 02</div>
+<div class="slide-title">Strategic Additions</div>
+<div class="slide-subtitle">Critical Areas Beyond Immediate Priorities</div>
+</div>
+<div class="content-section">
+<div class="priority-card">
+<div class="priority-title">
+<span class="priority-icon">5</span>
+                        Client Portfolio Management
+                    </div>
+<h4>Retain: Protect Top 20 Clients</h4>
+<ul>
+<li>Top 20 clients likely represent 80% of revenue</li>
+<li>Assign dedicated account managers to each</li>
+<li>Quarterly business reviews with C-suite</li>
+<li>Proactive service delivery and issue resolution</li>
+</ul>
+<h4>Grow: Upsell/Cross-sell Strategy</h4>
+<ul>
+<li>Map current services used by each client</li>
+<li>Identify white space opportunities</li>
+<li>Bundle offerings for 15-20% discounts</li>
+<li>Target 3+ services per client average</li>
+</ul>
+<h4>Acquire: Ideal Customer Profile</h4>
+<ul>
+<li>500+ employee companies with high growth</li>
+<li>Multiple locations (pan-India operations)</li>
+<li>Annual training budget &gt;₹20 lakhs</li>
+<li>Industries: IT, BFSI, Manufacturing, Pharma</li>
+</ul>
+<h4>Exit: Unprofitable Client Evaluation</h4>
+<ul>
+<li>Identify clients with negative contribution margins</li>
+<li>High-maintenance, low-revenue accounts</li>
+<li>Phase out bottom 10% over next 2 quarters</li>
+</ul>
+</div>
+<div class="priority-card">
+<div class="priority-title">
+<span class="priority-icon">6</span>
+                        Sales &amp; Revenue Pipeline
+                    </div>
+<div class="metric-grid">
+<div class="metric-card">
+<div class="metric-label">Q1 Target</div>
+<div class="metric-value">₹2.5 Cr</div>
+</div>
+<div class="metric-card">
+<div class="metric-label">Q2 Target</div>
+<div class="metric-value">₹3 Cr</div>
+</div>
+</div>
+<ul>
+<li><span class="bullet-point">•</span> <strong>Weekly pipeline reviews</strong> with conversion tracking</li>
+<li><span class="bullet-point">•</span> <strong>Clear lead source attribution</strong> - know what's working</li>
+<li><span class="bullet-point">•</span> <strong>Win/loss analysis process</strong> - learn from every deal</li>
+<li><span class="bullet-point">•</span> <strong>Sales forecasting accuracy</strong> - target 85%+ reliability</li>
+<li><span class="bullet-point">•</span> <strong>Minimum pipeline coverage</strong> - 3x of quarterly target</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- SLIDE 4: Strategic Priorities Continued -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="4" role="group">
+<div class="slide-header">
+<div class="slide-number">SECTION 02 (CONTINUED)</div>
+<div class="slide-title">More Strategic Additions</div>
+<div class="slide-subtitle">Building Foundation for Scale</div>
+</div>
+<div class="content-section">
+<div class="priority-card">
+<div class="priority-title">
+<span class="priority-icon">7</span>
+                        Brand &amp; Market Positioning
+                    </div>
+<h4>Unique Value Proposition</h4>
+<ul>
+<li>10-year track record with Fortune 500 clients</li>
+<li>Integrated ecosystem approach (not point solutions)</li>
+<li>Customization at scale with technology backbone</li>
+<li>Pan-India delivery with local market expertise</li>
+</ul>
+<h4>Competitor Analysis</h4>
+<ul>
+<li>Identify top 3 competitors in each service vertical</li>
+<li>Map their strengths and weaknesses vs. Trebound</li>
+<li>Define clear differentiation strategy</li>
+<li>Monitor competitive moves quarterly</li>
+</ul>
+<h4>Content Marketing &amp; Thought Leadership</h4>
+<ul>
+<li>Weekly LinkedIn posts from partners (establish expertise)</li>
+<li>Monthly industry insights report/webinar</li>
+<li>Case studies and client testimonials (target 20 by Year-end)</li>
+<li>Speaking opportunities at HR/Learning conferences</li>
+</ul>
+</div>
+<div class="priority-card">
+<div class="priority-title">
+<span class="priority-icon">8</span>
+                        Partner Alignment &amp; Governance
+                    </div>
+<div class="warning-box">
+<h4>⚠️ CRITICAL: Define Decision-Making Framework</h4>
+<ul>
+<li><strong>Majority decision:</strong> Hiring senior roles, Pricing changes, Major client contracts</li>
+<li><strong>Individual authority:</strong> Day-to-day operations, Team management within budget</li>
+</ul>
+</div>
+<h4>Meeting Cadence</h4>
+<ul>
+<li><strong>Monthly Partner Reviews:</strong> Financial performance, strategic initiatives, key decisions</li>
+<li><strong>Quarterly Strategy Sessions:</strong> Long-term planning, market trends, competitive positioning</li>
+<li><strong>Weekly Sync:</strong> Pipeline review, urgent issues, quick decisions</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- SLIDE 5: Product Deep Dive - TMS -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="5" role="group">
+<div class="slide-header">
+<div class="slide-number">STRATEGIC INITIATIVE 01</div>
+<div class="slide-title">Travel Management System</div>
+<div class="slide-subtitle">Trebound+ Product Strategy &amp; Roadmap</div>
+</div>
+<div class="content-section">
+<div class="success-box">
+<h4>Business Model Clarity</h4>
+<ul>
+<li><strong>Revenue Model:</strong> 3-5% commission on bookings + ₹50-100 per user/month SaaS fees</li>
+<li><strong>Target Market:</strong> Existing 50+ corporate clients first (warm market)</li>
+<li><strong>Differentiation:</strong> Integrated with training/engagement calendar, not standalone TMS</li>
+<li><strong>Value Proposition:</strong> One platform for all corporate travel + events coordination</li>
+</ul>
+</div>
+<h3>6-Month Implementation Roadmap</h3>
+<div class="roadmap-card">
+<div class="roadmap-header">
+<span>Month 1: Decision &amp; Foundation</span>
+<span class="revenue-target">Investment: ₹25L</span>
+</div>
+<h4>Finalize Build vs. Partnership Decision</h4>
+<ul>
+<li><strong>Option A:</strong> White-label partnership with existing TMS (Faster, lower risk, 60 days to launch)</li>
+<li><strong>Option B:</strong> Build on existing platform with Amadeus/Sabre API integration (Higher control, 120 days to launch)</li>
+<li><strong>Recommendation:</strong> Start with Option A to test market, build later if demand proves strong</li>
+</ul>
+<h4>Key Activities</h4>
+<ul>
+<li>Evaluate 3-5 TMS partnership options</li>
+<li>Negotiate commission splits and SaaS pricing</li>
+<li>Select 5 pilot clients (high travel volume)</li>
+<li>Define success metrics and KPIs</li>
+</ul>
+</div>
+<div class="roadmap-card">
+<div class="roadmap-header">
+<span>Month 2-3: Beta &amp; Refinement</span>
+<span class="revenue-target">Target: ₹15-20L Revenue</span>
+</div>
+<ul>
+<li>Beta launch with 5 pilot clients</li>
+<li>Intensive user feedback collection (weekly calls)</li>
+<li>Refine features based on actual usage patterns</li>
+<li>Train internal team on platform</li>
+<li>Develop sales collateral and demo videos</li>
+</ul>
+</div>
+<div class="roadmap-card">
+<div class="roadmap-header">
+<span>Month 4: Full Launch</span>
+<span class="revenue-target">Target: 20 Clients</span>
+</div>
+<ul>
+<li>Rollout to all existing corporate clients</li>
+<li>Launch marketing campaign (email, LinkedIn, webinars)</li>
+<li>Special launch offer: 3 months free for early adopters</li>
+<li>Dedicated TMS support team in place</li>
+</ul>
+</div>
+<div class="roadmap-card">
+<div class="roadmap-header">
+<span>Month 5-6: Scale &amp; Optimize</span>
+<span class="revenue-target">Target: ₹40-50L Revenue</span>
+</div>
+<ul>
+<li>Target 30+ clients using TMS actively</li>
+<li>Optimize pricing based on usage data</li>
+<li>Add premium features (analytics, policy management)</li>
+<li>Begin external client acquisition</li>
+</ul>
+</div>
+<div class="highlight-box">
+<h4>Success Metrics</h4>
+<div class="metric-grid">
+<div class="metric-card">
+<div class="metric-label">Client Adoption Rate</div>
+<div class="metric-value">30%</div>
+<p>Of existing clients by Month 6</p>
+</div>
+<div class="metric-card">
+<div class="metric-label">Booking Completion</div>
+<div class="metric-value">90%</div>
+<p>Successful transaction rate</p>
+</div>
+<div class="metric-card">
+<div class="metric-label">6-Month Revenue</div>
+<div class="metric-value">₹50L</div>
+<p>From TMS operations</p>
+</div>
+<div class="metric-card">
+<div class="metric-label">Customer Satisfaction</div>
+<div class="metric-value">4.5/5</div>
+<p>NPS score target</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SLIDE 6: Product Deep Dive - Academy -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="6" role="group">
+<div class="slide-header">
+<div class="slide-number">STRATEGIC INITIATIVE 02</div>
+<div class="slide-title">Trebound Academy</div>
+<div class="slide-subtitle">Learning Platform Strategy &amp; Business Model</div>
+</div>
+<div class="content-section">
+<div class="warning-box">
+<h4>⚠️ CRITICAL: Concept Definition Required</h4>
+<p>Partners must decide on PRIMARY business model before development begins:</p>
+</div>
+<div class="two-column">
+<div class="column-box">
+<h4>Option A: B2B Certification Programs</h4>
+<ul>
+<li><strong>Target:</strong> Corporate trainers and L&amp;D teams</li>
+<li><strong>Revenue:</strong> Certification fees ₹15-30K per person</li>
+<li><strong>Scalability:</strong> Medium (cohort-based)</li>
+<li><strong>Margins:</strong> 60-70% (after content creation)</li>
+<li><strong>Competition:</strong> Lower (specialized niche)</li>
+</ul>
+</div>
+<div class="column-box">
+<h4>Option B: B2B Learning Platform</h4>
+<ul>
+<li><strong>Target:</strong> Employee upskilling at enterprises</li>
+<li><strong>Revenue:</strong> Per-seat licensing ₹200-500/month</li>
+<li><strong>Scalability:</strong> High (SaaS model)</li>
+<li><strong>Margins:</strong> 50-60% at scale</li>
+<li><strong>Competition:</strong> High (Udemy, Coursera, etc.)</li>
+</ul>
+</div>
+</div>
+<div class="success-box">
+<h4>Recommended Model: B2B Learning Platform (Option B)</h4>
+<p><strong>Rationale:</strong> Leverages existing client relationships, higher scalability, recurring revenue model, complements training business</p>
+</div>
+<h3>Proposed Business Model (B2B Focus)</h3>
+<div class="priority-card">
+<ul>
+<li><strong>Revenue Streams:</strong>
+<ul>
+<li>Annual licensing fees: ₹2-5 lakhs per corporate client</li>
+<li>Per-seat pricing: ₹300-500 per employee per month</li>
+<li>Custom content development: ₹5-10 lakhs per program</li>
+<li>Certification fees: ₹2-5K per certificate</li>
+</ul>
+</li>
+<li><strong>Content Strategy:</strong>
+<ul>
+<li>70% curated third-party content (partnerships with Coursera, LinkedIn Learning)</li>
+<li>30% proprietary Trebound content (leveraging 10 years of training IP)</li>
+<li>Focus areas: Leadership, soft skills, industry-specific training</li>
+</ul>
+</li>
+<li><strong>Delivery Model:</strong>
+<ul>
+<li>Self-paced online courses (80%)</li>
+<li>Live virtual sessions (15%)</li>
+<li>On-site workshops integration (5%)</li>
+</ul>
+</li>
+</ul>
+</div>
+<h3>6-Month Implementation Roadmap</h3>
+<div class="timeline">
+<div class="timeline-item">
+<div class="timeline-marker"></div>
+<div class="timeline-content">
+<div class="timeline-month">Month 1: Strategy &amp; Partnerships</div>
+<ul>
+<li>Finalize business model and content strategy</li>
+<li>Identify 10 flagship courses to develop/curate</li>
+<li>Evaluate LMS platforms (Moodle, Thinkific, custom)</li>
+<li>Sign content partnership agreements</li>
+<li>Investment: ₹40 lakhs (platform + content)</li>
+</ul>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker"></div>
+<div class="timeline-content">
+<div class="timeline-month">Month 2-3: Platform Development</div>
+<ul>
+<li>Build/customize LMS platform</li>
+<li>Upload initial 10 courses</li>
+<li>Create Trebound-branded interface</li>
+<li>Develop analytics dashboard for corporate admins</li>
+<li>Beta testing with internal team</li>
+</ul>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker"></div>
+<div class="timeline-content">
+<div class="timeline-month">Month 4: Pilot Launch</div>
+<ul>
+<li>Pilot with 3 corporate clients (free for 3 months)</li>
+<li>Target: 300-500 active learners</li>
+<li>Intensive feedback collection and iteration</li>
+<li>Refine content based on completion rates</li>
+<li>Train sales team on Academy offerings</li>
+</ul>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker"></div>
+<div class="timeline-content">
+<div class="timeline-month">Month 5: Refinement &amp; Marketing</div>
+<ul>
+<li>Incorporate pilot feedback</li>
+<li>Expand content library to 30 courses</li>
+<li>Develop marketing materials and case studies</li>
+<li>Prepare for official launch</li>
+</ul>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker"></div>
+<div class="timeline-content">
+<div class="timeline-month">Month 6: Official Launch</div>
+<ul>
+<li>Full launch with marketing push</li>
+<li>Target: 10 paying corporate clients</li>
+<li>Revenue target: ₹15-20 lakhs</li>
+<li>80%+ course completion rates</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SLIDE 7: B2B2C Strategy -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="7" role="group">
+<div class="slide-header">
+<div class="slide-number">STRATEGIC INITIATIVE 03</div>
+<div class="slide-title">B2B2C Strategy</div>
+<div class="slide-subtitle">Long-term Vision (18-24 Month Horizon)</div>
+</div>
+<div class="content-section">
+<div class="highlight-box">
+<h4>Concept Clarity: What is B2B2C?</h4>
+<p><strong>Definition:</strong> Leverage corporate partnerships to access employees directly for consumer services</p>
+<p><strong>Example Models:</strong> CRED (corporate tie-ups for credit cards), Fittr (wellness apps via employers), CureFit (corporate gym memberships)</p>
+</div>
+<h3>Why Wait 18-24 Months?</h3>
+<div class="priority-card">
+<ul>
+<li><span class="bullet-point">•</span> <strong>Need stable B2B base first:</strong> Requires strong corporate relationships and trust</li>
+<li><span class="bullet-point">•</span> <strong>Different marketing muscle:</strong> B2C requires brand building, performance marketing, customer support at scale</li>
+<li><span class="bullet-point">•</span> <strong>Higher CAC:</strong> Customer acquisition costs are 5-10x higher for B2C</li>
+<li><span class="bullet-point">•</span> <strong>Regulatory considerations:</strong> Different compliance for consumer-facing services</li>
+<li><span class="bullet-point">•</span> <strong>Capital intensive:</strong> Requires significant funding for consumer marketing</li>
+</ul>
+</div>
+<h3>Potential B2B2C Opportunities for Trebound</h3>
+<div class="two-column">
+<div class="column-box">
+<h4>High Potential Areas</h4>
+<ul>
+<li><strong>Personal Travel Planning:</strong> Extend TMS for employee leisure travel with corporate discounts</li>
+<li><strong>Skill Development App:</strong> Academy access for employee upskilling (company subsidized)</li>
+<li><strong>Wellness &amp; Fitness:</strong> Mental health, fitness tracking via corporate wellness programs</li>
+<li><strong>Financial Services:</strong> Investment advisory, insurance for employees through payroll</li>
+</ul>
+</div>
+<div class="column-box">
+<h4>Business Model</h4>
+<ul>
+<li><strong>Corporate pays:</strong> 50-70% of cost</li>
+<li><strong>Employee pays:</strong> 30-50% of cost</li>
+<li><strong>Trebound earns:</strong> From both sides + platform fees</li>
+<li><strong>Data advantage:</strong> Employee preferences, usage patterns for personalization</li>
+</ul>
+</div>
+</div>
+<h3>Pre-work in Next 6 Months</h3>
+<div class="priority-card">
+<h4>Month 1-3: Research &amp; Validation</h4>
+<ul>
+<li>Identify which Trebound service has strongest B2B2C potential</li>
+<li>Study competitor models (Cred, Fittr, Paytm corporate offerings)</li>
+<li>Survey employees in pilot companies for interest areas</li>
+<li>Assess technology requirements for consumer app</li>
+</ul>
+<h4>Month 4-6: Mini-Pilots</h4>
+<ul>
+<li>Build data on employee engagement from corporate programs</li>
+<li>Test mini-pilots within existing corporate engagements (e.g., personal travel bookings)</li>
+<li>Measure adoption rates and willingness to pay</li>
+<li>Refine value proposition based on feedback</li>
+</ul>
+<h4>Month 7-12: Business Case Development</h4>
+<ul>
+<li>Build detailed financial model for B2B2C venture</li>
+<li>Estimate customer acquisition costs and lifetime value</li>
+<li>Identify capital requirements (likely ₹2-3 crores)</li>
+<li>Develop go-to-market strategy and 3-year projections</li>
+</ul>
+</div>
+<div class="warning-box">
+<h4>⚠️ Critical Success Factors for B2B2C</h4>
+<ul>
+<li><strong>Strong B2B foundation:</strong> 100+ corporate clients with 95%+ retention</li>
+<li><strong>High employee engagement:</strong> 50%+ usage rate in corporate programs</li>
+<li><strong>Adequate funding:</strong> ₹2-3 crores for consumer marketing and tech</li>
+<li><strong>Team capability:</strong> Consumer marketing, product, and tech expertise</li>
+<li><strong>Regulatory clarity:</strong> All compliance requirements mapped and met</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- SLIDE 8: 6-Month Detailed Roadmap -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="8" role="group">
+<div class="slide-header">
+<div class="slide-number">SECTION 03</div>
+<div class="slide-title">6-Month Execution Roadmap</div>
+<div class="slide-subtitle">Month-by-Month Action Plan with Targets</div>
+</div>
+<div class="content-section">
+<div class="roadmap-card">
+<div class="roadmap-header">
+<span>Month 1 (October 2025): Foundation &amp; Clarity</span>
+<span class="revenue-target">Revenue: ₹2 Cr</span>
+</div>
+<h4>Week 1-2:</h4>
+<ul>
+<li>✓ Partner alignment meeting (your upcoming meeting)</li>
+<li>Finalize organizational structure and decision rights</li>
+<li>Create 6-month budget with weekly cash flow projections</li>
+<li>Define KPIs for business and each team member</li>
+</ul>
+<h4>Week 3-4:</h4>
+<ul>
+<li>Start Friends &amp; Family fundraise (pitch deck ready)</li>
+<li>Hire tech resource (job posted, interviews scheduled)</li>
+<li>Website redesign brief finalized</li>
+<li>TMS decision: Build vs. Buy vs. Partner</li>
+</ul>
+<div class="highlight-box">
+<strong>Deliverables:</strong> Org chart, 6-month budget, ₹50L fundraise plan, tech hire JD
+                    </div>
+</div>
+<div class="roadmap-card">
+<div class="roadmap-header">
+<span>Month 2 (November 2025): Execution Begins</span>
+<span class="revenue-target">Revenue: ₹2 Cr</span>
+</div>
+<ul>
+<li>Close ₹25-30 lakhs from FnF round (first tranche)</li>
+<li>Tech hire onboarded and ramped up</li>
+<li>Website redesign in progress (30% complete)</li>
+<li>TMS pilot preparation (select 5 clients with high travel volume)</li>
+<li>CRM system selected (HubSpot/Zoho) and implementation started</li>
+<li>Trebound Academy business model finalized</li>
+</ul>
+<div class="highlight-box">
+<strong>Deliverables:</strong> First capital infusion, tech roadmap, 5 TMS pilot clients confirmed, client retention strategy
+                    </div>
+</div>
+<div class="roadmap-card">
+<div class="roadmap-header">
+<span>Month 3 (December 2025): Product Launches</span>
+<span class="revenue-target">Revenue: ₹2.5 Cr</span>
+</div>
+<ul>
+<li>TMS beta launch with 5 pilot clients, collect intensive feedback</li>
+<li>Website redesign completed and live (50% better conversion target)</li>
+<li>Trebound Academy curriculum finalized (10 courses identified)</li>
+<li>Apply to 3 startup competitions/accelerators</li>
+<li>Complete remaining FnF fundraise (₹25 lakhs)</li>
+<li>Holiday season sales push for core business</li>
+</ul>
+<div class="highlight-box">
+<strong>Deliverables:</strong> TMS live with feedback, new website, Academy LMS partner selected, updated pitch deck
+                    </div>
+</div>
+<div class="roadmap-card">
+<div class="roadmap-header">
+<span>Month 4 (January 2026): Scale &amp; Optimize</span>
+<span class="revenue-target">Revenue: ₹2.2 Cr</span>
+</div>
+<ul>
+<li>TMS rollout to all existing clients (target: 20 active adoptions)</li>
+<li>Trebound Academy pilot with 3 corporate clients (300-500 learners)</li>
+<li>Begin external investor outreach (Angels/VCs with warm intros)</li>
+<li>Hire 2 critical roles (sales lead + operations manager)</li>
+<li>Review and optimize cost structure (eliminate 10% of expenses)</li>
+<li>Q4 business review and FY planning</li>
+</ul>
+<div class="highlight-box">
+<strong>Deliverables:</strong> 20 TMS clients, Academy first revenue, investor pipeline, financial model update
+                    </div>
+</div>
+<div class="roadmap-card">
+<div class="roadmap-header">
+<span>Month 5 (February 2026): Growth Acceleration</span>
+<span class="revenue-target">Revenue: ₹2.5 Cr</span>
+</div>
+<ul>
+<li>TMS: 30+ clients, optimize pricing based on usage data</li>
+<li>Academy: Full launch with marketing campaign (email, webinars, LinkedIn)</li>
+<li>Close first external investor meeting (target: Angel round)</li>
+<li>Team performance reviews and course corrections</li>
+<li>Begin planning FY 2026-27 strategy</li>
+<li>TMS monthly run rate: ₹30-40 lakhs</li>
+</ul>
+<div class="highlight-box">
+<strong>Deliverables:</strong> ₹30-40L/month TMS revenue, 10 Academy clients, term sheet negotiations, H1 review
+                    </div>
+</div>
+<div class="roadmap-card">
+<div class="roadmap-header">
+<span>Month 6 (March 2026): Consolidation &amp; Planning</span>
+<span class="revenue-target">Revenue: ₹2.8 Cr</span>
+</div>
+<ul>
+<li>Comprehensive 6-month performance review vs. targets</li>
+<li>Refine all product offerings based on market feedback</li>
+<li>Plan next 6-month roadmap (April-Sep 2026)</li>
+<li>Close external funding round (if progressed)</li>
+<li>Evaluate B2B2C pilot opportunities</li>
+<li>Financial year-end accounting and tax planning</li>
+</ul>
+<div class="highlight-box">
+<strong>Deliverables:</strong> Business review report, profitability analysis by service, 12-month projections, FY27 strategy
+                    </div>
+</div>
+<div class="success-box">
+<h4>6-Month Cumulative Targets</h4>
+<div class="metric-grid">
+<div class="metric-card">
+<div class="metric-label">Total Revenue</div>
+<div class="metric-value">₹14 Cr</div>
+</div>
+<div class="metric-card">
+<div class="metric-label">TMS Revenue</div>
+<div class="metric-value">₹50 L</div>
+</div>
+<div class="metric-card">
+<div class="metric-label">Academy Revenue</div>
+<div class="metric-value">₹20 L</div>
+</div>
+<div class="metric-card">
+<div class="metric-label">Profitability</div>
+<div class="metric-value">Breakeven</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SLIDE 9: Additional Strategic Considerations - DETAILED -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="9" role="group">
+<div class="slide-header">
+<div class="slide-number">SECTION 04 - PART 1</div>
+<div class="slide-title">Additional Strategic Considerations</div>
+<div class="slide-subtitle">Critical Areas You May Not Have Considered</div>
+</div>
+<div class="content-section">
+<div class="priority-card">
+<div class="priority-title">
+<span class="priority-icon">1</span>
+                        Intellectual Property &amp; Brand Protection
+                    </div>
+<h4>Why This Matters Now</h4>
+<ul>
+<li>10 years of training methodologies and content are valuable IP</li>
+<li>Building brand equity beyond just client relationships</li>
+<li>Protection before raising external capital (investors will ask)</li>
+<li>Creates defensible moat against competitors</li>
+</ul>
+<h4>Immediate Actions Required</h4>
+<ul>
+<li><strong>Trademark Registration:</strong> "Trebound", "Trebound+", "Trebound Academy" - Cost: ₹50K, Timeline: 3 months</li>
+<li><strong>Copyright Protection:</strong> All training content, workshop materials, assessment tools</li>
+<li><strong>Domain Security:</strong> Register all variants (.com, .in, .co.in) and social media handles</li>
+<li><strong>Process Documentation:</strong> Create training manuals, SOPs, quality checklists (franchise-ready)</li>
+</ul>
+<h4>Long-term IP Strategy</h4>
+<ul>
+<li>Document proprietary methodologies (e.g., "Trebound Team Building Framework")</li>
+<li>Create certification programs that others pay to license</li>
+<li>Build content library that becomes sellable asset</li>
+<li>Consider publishing books/white papers to establish thought leadership</li>
+</ul>
+<div class="highlight-box">
+<strong>Investment Required:</strong> ₹2-3 lakhs over 6 months | <strong>ROI:</strong> 10x in exit valuation
+                    </div>
+</div>
+<div class="priority-card">
+<div class="priority-title">
+<span class="priority-icon">2</span>
+                        Scalability Assessment: What Can Actually Scale?
+                    </div>
+<h4>The Scalability Matrix</h4>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Scalability</th>
+<th>People Dependency</th>
+<th>Unit Economics</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Travel Management (TMS)</td>
+<td>High</td>
+<td>Low (tech-enabled)</td>
+<td>Excellent (3-5% commission)</td>
+<td>⭐⭐⭐⭐⭐</td>
+</tr>
+<tr>
+<td>Academy (Learning Platform)</td>
+<td>High</td>
+<td>Low (content reusable)</td>
+<td>Very Good (60-70% margin)</td>
+<td>⭐⭐⭐⭐⭐</td>
+</tr>
+<tr>
+<td>Corporate Training (Standard)</td>
+<td>Medium</td>
+<td>Medium (can template)</td>
+<td>Good (40-50% margin)</td>
+<td>⭐⭐⭐⭐</td>
+</tr>
+<tr>
+<td>Corporate Gifting</td>
+<td>Medium</td>
+<td>Low (vendor network)</td>
+<td>Fair (20-30% margin)</td>
+<td>⭐⭐⭐</td>
+</tr>
+<tr>
+<td>Custom Training Programs</td>
+<td>Low</td>
+<td>High (bespoke delivery)</td>
+<td>Good but inconsistent</td>
+<td>⭐⭐</td>
+</tr>
+<tr>
+<td>Team Building Events</td>
+<td>Low</td>
+<td>High (physical presence)</td>
+<td>Fair (logistics heavy)</td>
+<td>⭐⭐</td>
+</tr>
+</tbody>
+</table>
+<h4>Strategic Implications</h4>
+<ul>
+<li><strong>Double down on:</strong> TMS and Academy (high scalability, low people dependency)</li>
+<li><strong>Optimize for profitability:</strong> Standard training, corporate gifting</li>
+<li><strong>Evaluate continuation:</strong> Custom programs and events (high margin but low scale)</li>
+<li><strong>Phase-out consideration:</strong> Services with negative contribution margins</li>
+</ul>
+<h4>Automation &amp; Templatization Opportunities</h4>
+<ul>
+<li>Standardize top 20 training modules (80% of demand)</li>
+<li>Create self-service booking platform for events</li>
+<li>Build vendor marketplace for gifting (reduce manual work)</li>
+<li>Develop AI chatbot for initial customer queries</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- SLIDE 10: Additional Strategic Considerations - CONTINUED -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="10" role="group">
+<div class="slide-header">
+<div class="slide-number">SECTION 04 - PART 2</div>
+<div class="slide-title">More Strategic Considerations</div>
+<div class="slide-subtitle">Competition, Data Strategy &amp; Exit Planning</div>
+</div>
+<div class="content-section">
+<div class="priority-card">
+<div class="priority-title">
+<span class="priority-icon">3</span>
+                        Competition &amp; Market Dynamics: Know Your Battlefield
+                    </div>
+<h4>Competitive Landscape by Vertical</h4>
+<div class="two-column">
+<div class="column-box">
+<h4>Corporate Training</h4>
+<ul>
+<li><strong>Top 3 Competitors:</strong> NIIT, Simplilearn, Dale Carnegie</li>
+<li><strong>Their Strengths:</strong> Brand, scale, technology</li>
+<li><strong>Their Weaknesses:</strong> Generic content, less customization</li>
+<li><strong>Trebound Edge:</strong> Personalization, local presence, 10-year relationships</li>
+</ul>
+</div>
+<div class="column-box">
+<h4>Travel Management</h4>
+<ul>
+<li><strong>Top 3 Competitors:</strong> BCD Travel, FCM, Corporate Traveller</li>
+<li><strong>Their Strengths:</strong> Global network, technology</li>
+<li><strong>Their Weaknesses:</strong> High pricing, impersonal service</li>
+<li><strong>Trebound Edge:</strong> Integrated with events, better pricing, personal touch</li>
+</ul>
+</div>
+</div>
+<h4>Competitive Moat Building Strategy</h4>
+<ul>
+<li><strong>Data Moat:</strong> 10 years of corporate engagement data, employee preferences, training effectiveness metrics</li>
+<li><strong>Relationship Moat:</strong> Deep C-suite relationships, not just procurement</li>
+<li><strong>Integration Moat:</strong> Ecosystem play (training + travel + learning), not point solutions</li>
+<li><strong>Local Expertise Moat:</strong> Understanding of Indian corporate culture, pan-India delivery</li>
+</ul>
+<h4>How to Defend Your Turf</h4>
+<ul>
+<li>Multi-year contracts with automatic renewals</li>
+<li>Increase services per client (higher switching costs)</li>
+<li>Build custom integrations with client HR systems</li>
+<li>Create proprietary benchmarking reports (become indispensable)</li>
+</ul>
+<h4>Quarterly Competitive Intelligence</h4>
+<ul>
+<li>Monitor competitor pricing, new service launches</li>
+<li>Track their client wins/losses via LinkedIn, news</li>
+<li>Conduct annual competitive mystery shopping</li>
+<li>Build relationships with industry analysts for insights</li>
+</ul>
+</div>
+<div class="priority-card">
+<div class="priority-title">
+<span class="priority-icon">4</span>
+                        Data &amp; Analytics: Your Hidden Goldmine
+                    </div>
+<h4>What Data Are You Sitting On?</h4>
+<ul>
+<li>10 years of corporate training attendance and feedback</li>
+<li>Employee engagement scores across industries/functions</li>
+<li>Team building activity effectiveness data</li>
+<li>Corporate travel patterns and budget trends</li>
+<li>Learning completion rates and skill improvement metrics</li>
+</ul>
+<h4>How to Monetize This Data</h4>
+<div class="two-column">
+<div class="column-box">
+<h4>Internal Use (Immediate)</h4>
+<ul>
+<li>Personalized recommendations to clients</li>
+<li>Predictive analytics for upselling</li>
+<li>Churn prediction and prevention</li>
+<li>Pricing optimization by segment</li>
+</ul>
+</div>
+<div class="column-box">
+<h4>External Monetization (Future)</h4>
+<ul>
+<li>Industry benchmark reports (₹2-5L each)</li>
+<li>Market research for HR tech companies</li>
+<li>White papers and thought leadership</li>
+<li>Data-driven consulting services</li>
+</ul>
+</div>
+</div>
+<h4>Data as a Product Strategy (18 months out)</h4>
+<ul>
+<li>Create "State of Corporate Learning in India" annual report</li>
+<li>Launch benchmarking service: Compare your L&amp;D spend vs. industry</li>
+<li>Build predictive models: Which training interventions drive performance?</li>
+<li>Partner with HR tech companies for integration and data exchange</li>
+</ul>
+<div class="warning-box">
+<h4>⚠️ Data Privacy &amp; Compliance</h4>
+<ul>
+<li>Ensure GDPR and data protection compliance</li>
+<li>Anonymous aggregation for external use</li>
+<li>Clear data usage policies in client contracts</li>
+<li>Regular data security audits</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- SLIDE 11: Additional Strategic Considerations - FINAL -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="11" role="group">
+<div class="slide-header">
+<div class="slide-number">SECTION 04 - PART 3</div>
+<div class="slide-title">Exit Strategy &amp; Personal Finances</div>
+<div class="slide-subtitle">Planning for the Long Game</div>
+</div>
+<div class="content-section">
+<div class="priority-card">
+<div class="priority-title">
+<span class="priority-icon">5</span>
+                        Exit Strategy: Even if 5-10 Years Away
+                    </div>
+<h4>Why Think About Exit Now?</h4>
+<ul>
+<li>Decisions today impact exit value tomorrow</li>
+<li>Acquirers look for specific metrics - build them intentionally</li>
+<li>Partner alignment on exit expectations prevents conflicts</li>
+<li>Investors will ask about exit strategy in funding conversations</li>
+</ul>
+<h4>Fundamental Question: Building to Sell or Building to Last?</h4>
+<div class="two-column">
+<div class="column-box">
+<h4>Building to Sell (5-7 years)</h4>
+<ul>
+<li>Focus on metrics acquirers care about</li>
+<li>Aggressive growth over profitability</li>
+<li>Build scalable, tech-enabled business</li>
+<li>Clean financials, strong governance</li>
+<li><strong>Likely Exit Value:</strong> 3-5x revenue</li>
+</ul>
+</div>
+<div class="column-box">
+<h4>Building to Last (10+ years)</h4>
+<ul>
+<li>Focus on sustainable profitability</li>
+<li>Conservative growth, dividend payouts</li>
+<li>Deep client relationships over scale</li>
+<li>Lifestyle business with work-life balance</li>
+<li><strong>Ongoing Income:</strong> ₹2-5 Cr/year dividends</li>
+</ul>
+</div>
+</div>
+<div class="highlight-box">
+<h4>Partners Must Align on This Question</h4>
+<p>If one partner wants to sell in 5 years while another wants to run it for 20 years, conflict is inevitable. Discuss and document this clearly.</p>
+</div>
+<h4>Natural Acquirers for Trebound</h4>
+<ul>
+<li><strong>Large HR Tech Platforms:</strong> Darwinbox, Keka, greytHR (want training/learning modules)</li>
+<li><strong>Global Training Companies:</strong> Skillsoft, Pluralsight, LinkedIn Learning (want India presence)</li>
+<li><strong>Travel Management Giants:</strong> BCD Travel, FCM (want corporate training integration)</li>
+<li><strong>PE Firms:</strong> Roll-up strategy in corporate services space</li>
+<li><strong>Consulting Firms:</strong> Deloitte, PwC, Accenture (want L&amp;D capabilities)</li>
+</ul>
+<h4>What Metrics Do Acquirers Care About?</h4>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Why It Matters</th>
+<th>Target to Build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue Growth Rate</td>
+<td>Shows market momentum</td>
+<td>40%+ YoY</td>
+</tr>
+<tr>
+<td>Customer Retention</td>
+<td>Predictable recurring revenue</td>
+<td>95%+ annual</td>
+</tr>
+<tr>
+<td>Gross Margins</td>
+<td>Profitability potential</td>
+<td>50%+ overall</td>
+</tr>
+<tr>
+<td>Customer Concentration</td>
+<td>Risk assessment</td>
+<td>No client &gt;10% revenue</td>
+</tr>
+<tr>
+<td>Recurring Revenue %</td>
+<td>Business predictability</td>
+<td>60%+ recurring</td>
+</tr>
+<tr>
+<td>Technology/IP</td>
+<td>Defensibility</td>
+<td>Proprietary platform</td>
+</tr>
+</tbody>
+</table>
+<h4>Build Exit Optionality from Day 1</h4>
+<ul>
+<li>Clean legal structure (no messy inter-company transactions)</li>
+<li>Audited financials every year (not just for tax filing)</li>
+<li>Document all IP, processes, client relationships</li>
+<li>Build management layer (business runs without founders)</li>
+<li>Maintain organized data room (contracts, financials, metrics)</li>
+</ul>
+</div>
+<div class="priority-card">
+<div class="priority-title">
+<span class="priority-icon">6</span>
+                        Personal Financial Planning: Often Overlooked
+                    </div>
+<h4>Critical Questions Partners Must Answer</h4>
+<ul>
+<li><strong>Are partners taking fair market salaries?</strong> Or suppressing salaries to show profitability?</li>
+<li><strong>What's personal financial runway for each partner?</strong> How long can you sustain without salary increase?</li>
+<li><strong>Is there clear separation of personal and business finances?</strong> Or are personal expenses running through company?</li>
+<li><strong>Are partner loans documented?</strong> If you've lent money to company, is it formalized?</li>
+</ul>
+<h4>Founder Salary Strategy</h4>
+<div class="two-column">
+<div class="column-box">
+<h4>Current State (Likely)</h4>
+<ul>
+<li>Below market salaries</li>
+<li>Irregular withdrawals</li>
+<li>Mixing business and personal</li>
+<li>Delaying compensation</li>
+</ul>
+</div>
+<div class="column-box">
+<h4>Target State (18 months)</h4>
+<ul>
+<li>Market-rate salaries (₹15-20L/year)</li>
+<li>Regular monthly payroll</li>
+<li>Clear expense policies</li>
+<li>Performance-based bonuses</li>
+</ul>
+</div>
+</div>
+<h4>Financial Safety Net for Partners</h4>
+<ul>
+<li>Each partner should have 12 months personal expenses saved separately</li>
+<li>Term insurance and health insurance (not dependent on company)</li>
+<li>Clear understanding of personal vs. business liabilities</li>
+<li>Regular personal financial planning independent of business</li>
+</ul>
+<div class="warning-box">
+<h4>⚠️ Common Founder Financial Mistakes</h4>
+<ul>
+<li>Taking zero salary to "reinvest in business" (unsustainable)</li>
+<li>Personal guarantees on all loans (unlimited liability)</li>
+<li>No separation between business and personal credit</li>
+<li>Depleting personal savings without clear business payback</li>
+<li>Not planning for personal taxes on business income</li>
+</ul>
+</div>
+</div>
+<div class="priority-card">
+<div class="priority-title">
+<span class="priority-icon">7</span>
+                        Corporate Governance: Act Big Even When Small
+                    </div>
+<h4>Why Governance Matters Now</h4>
+<ul>
+<li>Investors look for professional management and governance</li>
+<li>Prevents partner conflicts before they become existential</li>
+<li>Creates discipline in decision-making</li>
+<li>Makes company "investable" and "acquirable"</li>
+</ul>
+<h4>Governance Structure to Implement</h4>
+<ul>
+<li><strong>Board Meetings:</strong> Quarterly, with formal minutes and action items</li>
+<li><strong>Advisory Board:</strong> 2-3 industry experts (unpaid initially) for guidance</li>
+<li><strong>Financial Reviews:</strong> Monthly P&amp;L review, quarterly deep dive</li>
+<li><strong>Strategic Planning:</strong> Annual offsite for 3-year planning</li>
+</ul>
+<h4>Professional Practices to Adopt</h4>
+<ul>
+<li>Formal employment contracts for partners (role, compensation, equity)</li>
+<li>Board resolutions for major decisions (documented and archived)</li>
+<li>Regular legal and compliance audits</li>
+<li>External auditor for annual financials (not just CA for taxes)</li>
+<li>Insurance: D&amp;O, professional indemnity, cyber liability</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- SLIDE 12: Key Questions - Financial -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="12" role="group">
+<div class="slide-header">
+<div class="slide-number">SECTION 05 - PART 1</div>
+<div class="slide-title">Key Questions to Answer</div>
+<div class="slide-subtitle">Financial Clarity - Must Discuss in Meeting</div>
+</div>
+<div class="content-section">
+<h2>Financial Questions</h2>
+<p style="font-size: 18px; color: #666; margin-bottom: 30px;">These questions require honest, specific answers. Avoiding them won't make the issues disappear.</p>
+<div class="question-card">
+<span class="question-number">1</span>
+<span class="question-text">What's our monthly burn rate vs. monthly revenue right now?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Why This Matters:</h4>
+<ul>
+<li>If burn rate &gt; revenue, you're losing money every month</li>
+<li>Need to know exact cash runway (months until you run out)</li>
+<li>Determines urgency of fundraising and cost cuts</li>
+</ul>
+<h4>Information to Bring:</h4>
+<ul>
+<li>Average monthly revenue (last 3 months)</li>
+<li>Average monthly expenses breakdown</li>
+<li>Fixed costs vs. variable costs</li>
+<li>Current month projection</li>
+</ul>
+</div>
+</div>
+<div class="question-card">
+<span class="question-number">2</span>
+<span class="question-text">How much salary are partners taking? Is it sustainable?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Why This Matters:</h4>
+<ul>
+<li>If partners aren't taking market salaries, it's masking true profitability</li>
+<li>Unsustainable for partners' personal financial health</li>
+<li>Investors will normalize this when evaluating business</li>
+</ul>
+<h4>Honest Assessment Required:</h4>
+<ul>
+<li>Current annual compensation per partner</li>
+<li>Market salary for equivalent role: ₹15-25 lakhs/year</li>
+<li>Gap between current and market rate</li>
+<li>Timeline to reach market-rate compensation</li>
+</ul>
+</div>
+</div>
+<div class="question-card">
+<span class="question-number">3</span>
+<span class="question-text">What's the loan amount, EMI, and interest rate? Full details.</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Need Complete Picture:</h4>
+<ul>
+<li><strong>Total Outstanding:</strong> Principal amount remaining</li>
+<li><strong>Monthly EMI:</strong> How much goes out every month</li>
+<li><strong>Interest Rate:</strong> What's the cost of capital</li>
+<li><strong>Tenure Remaining:</strong> How many years of payments left</li>
+<li><strong>Personal Guarantees:</strong> Who has signed as guarantors</li>
+<li><strong>Collateral:</strong> What assets are pledged</li>
+</ul>
+<h4>Repayment Strategy:</h4>
+<ul>
+<li>Can we refinance at lower rates?</li>
+<li>Should we prepay from FnF round?</li>
+<li>What's the waterfall: Which loans to pay first?</li>
+</ul>
+</div>
+</div>
+<div class="question-card">
+<span class="question-number">4</span>
+<span class="question-text">How will FnF capital be deployed? Specific allocation required.</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Create Use of Funds Document:</h4>
+<table style="width: 100%; margin-top: 15px;">
+<thead>
+<tr>
+<th>Category</th>
+<th>Amount (₹ Lakhs)</th>
+<th>%</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loan Repayment</td>
+<td>20</td>
+<td>33%</td>
+<td>Reduce EMI burden</td>
+</tr>
+<tr>
+<td>Technology Development</td>
+<td>15</td>
+<td>25%</td>
+<td>TMS + Academy + Website</td>
+</tr>
+<tr>
+<td>Working Capital</td>
+<td>10</td>
+<td>17%</td>
+<td>Cash flow management</td>
+</tr>
+<tr>
+<td>Team Hiring</td>
+<td>8</td>
+<td>13%</td>
+<td>Tech + Sales hires</td>
+</tr>
+<tr>
+<td>Marketing</td>
+<td>5</td>
+<td>8%</td>
+<td>Product launches</td>
+</tr>
+<tr>
+<td>Emergency Reserve</td>
+<td>2</td>
+<td>3%</td>
+<td>Contingency fund</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="question-card">
+<span class="question-number">5</span>
+<span class="question-text">What's our current cash runway without new revenue?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Calculate Runway:</h4>
+<ul>
+<li><strong>Formula:</strong> Cash in Bank ÷ Monthly Burn Rate = Months of Runway</li>
+<li><strong>Example:</strong> ₹30 lakhs cash ÷ ₹6 lakhs/month burn = 5 months runway</li>
+</ul>
+<h4>Scenario Planning:</h4>
+<ul>
+<li><strong>Best Case:</strong> Hit revenue targets, runway extends to 12+ months</li>
+<li><strong>Base Case:</strong> 80% of revenue targets, 8-10 months runway</li>
+<li><strong>Worst Case:</strong> 60% of revenue targets, 4-6 months runway</li>
+</ul>
+<div class="warning-box" style="margin-top: 15px;">
+<strong>⚠️ Red Flag:</strong> If runway &lt; 6 months without fundraise, you're in crisis mode
+                        </div>
+</div>
+</div>
+</div>
+</div>
+<!-- SLIDE 13: Key Questions - Strategic -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="13" role="group">
+<div class="slide-header">
+<div class="slide-number">SECTION 05 - PART 2</div>
+<div class="slide-title">Key Questions to Answer</div>
+<div class="slide-subtitle">Strategic Clarity - Define Your Path</div>
+</div>
+<div class="content-section">
+<h2>Strategic Questions</h2>
+<div class="question-card">
+<span class="question-number">6</span>
+<span class="question-text">Are we trying to do too much? Should we focus on fewer things?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>The Focus vs. Diversification Debate:</h4>
+<div class="two-column">
+<div class="column-box">
+<h4>Argument for Focus</h4>
+<ul>
+<li>Limited resources spread thin</li>
+<li>Can't excel at everything</li>
+<li>Easier to scale 2-3 services</li>
+<li>Clearer market positioning</li>
+<li><strong>Recommended for 0-1 stage</strong></li>
+</ul>
+</div>
+<div class="column-box">
+<h4>Argument for Diversification</h4>
+<ul>
+<li>Cross-selling to existing clients</li>
+<li>Reduces revenue concentration risk</li>
+<li>Different services for different seasons</li>
+<li>Ecosystem play creates moat</li>
+<li><strong>Works at scale (₹50+ Cr)</strong></li>
+</ul>
+</div>
+</div>
+<div class="highlight-box">
+<h4>Decision Framework:</h4>
+<ul>
+<li><strong>Keep:</strong> Services with 40%+ margins, growing revenue, low customer complaints</li>
+<li><strong>Fix:</strong> Services with potential but current issues</li>
+<li><strong>Phase Out:</strong> Services with negative margins, declining demand, high friction</li>
+</ul>
+</div>
+<h4>Recommendation for Next 12 Months:</h4>
+<ul>
+<li><strong>Core Focus:</strong> TMS and Academy (high scale potential)</li>
+<li><strong>Maintain:</strong> Corporate training (cash cow)</li>
+<li><strong>Evaluate:</strong> Everything else (keep only if profitable)</li>
+</ul>
+</div>
+</div>
+<div class="question-card">
+<span class="question-number">7</span>
+<span class="question-text">What's our competitive moat that we can defend?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Test Your Moat:</h4>
+<ul>
+<li><strong>The Question:</strong> If a well-funded competitor launched tomorrow, what would prevent clients from switching?</li>
+</ul>
+<h4>Current Moats (Evaluate Strength 1-10):</h4>
+<ul>
+<li>10-year client relationships: <strong>8/10</strong> (strong but not unbreakable)</li>
+<li>Customization capabilities: <strong>6/10</strong> (can be replicated)</li>
+<li>Pan-India presence: <strong>7/10</strong> (valuable but not unique)</li>
+<li>Technology platform: <strong>3/10</strong> (still building)</li>
+<li>Brand recognition: <strong>5/10</strong> (known but not dominant)</li>
+<li>Proprietary IP/Content: <strong>4/10</strong> (needs documentation)</li>
+</ul>
+<h4>How to Strengthen Moat in 12 Months:</h4>
+<ul>
+<li><strong>Data Moat:</strong> Build analytics that show ROI of training (irreplaceable insights)</li>
+<li><strong>Integration Moat:</strong> Deep integrations with client HR systems (painful to switch)</li>
+<li><strong>Network Moat:</strong> Multi-year contracts with auto-renewal (lock-in)</li>
+<li><strong>Brand Moat:</strong> Thought leadership, awards, media presence (mind share)</li>
+</ul>
+</div>
+</div>
+<div class="question-card">
+<span class="question-number">8</span>
+<span class="question-text">Which service line has the best unit economics?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Calculate Unit Economics for Each Service:</h4>
+<table style="margin-top: 15px;">
+<thead>
+<tr>
+<th>Service</th>
+<th>Avg Deal Size</th>
+<th>Gross Margin</th>
+<th>CAC</th>
+<th>LTV/CAC Ratio</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corporate Training</td>
+<td>₹5 lakhs</td>
+<td>45%</td>
+<td>₹50K</td>
+<td>4.5x</td>
+<td>✅ Excellent</td>
+</tr>
+<tr>
+<td>Team Building</td>
+<td>₹2 lakhs</td>
+<td>30%</td>
+<td>₹40K</td>
+<td>1.5x</td>
+<td>⚠️ Marginal</td>
+</tr>
+<tr>
+<td>Corporate Gifting</td>
+<td>₹3 lakhs</td>
+<td>25%</td>
+<td>₹30K</td>
+<td>2.5x</td>
+<td>✅ Acceptable</td>
+</tr>
+<tr>
+<td>TMS (projected)</td>
+<td>₹10 lakhs/year</td>
+<td>70%</td>
+<td>₹60K</td>
+<td>11x</td>
+<td>🌟 Outstanding</td>
+</tr>
+<tr>
+<td>Academy (projected)</td>
+<td>₹8 lakhs/year</td>
+<td>65%</td>
+<td>₹50K</td>
+<td>10x</td>
+<td>🌟 Outstanding</td>
+</tr>
+</tbody>
+</table>
+<div class="success-box" style="margin-top: 20px;">
+<h4>✓ Clear Winners: TMS and Academy</h4>
+<p>Both have superior unit economics. This is where you should allocate most resources.</p>
+</div>
+</div>
+</div>
+<div class="question-card">
+<span class="question-number">9</span>
+<span class="question-text">Should we shut down any service that's not profitable?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Service Evaluation Framework:</h4>
+<ul>
+<li><strong>Immediate Shutdown:</strong> Negative contribution margin + declining revenue + high complaint rate</li>
+<li><strong>Fix or Exit (3 months):</strong> Low margins but potential to improve with process changes</li>
+<li><strong>Strategic Keep:</strong> Low profit but critical for client retention or cross-selling</li>
+<li><strong>Double Down:</strong> High margins + growing demand + competitive advantage</li>
+</ul>
+<h4>Decision Matrix:</h4>
+<div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 15px 0;">
+<p><strong>For each service, answer:</strong></p>
+<ul>
+<li>What's the true contribution margin (after ALL costs)?</li>
+<li>Is revenue growing or declining (last 12 months)?</li>
+<li>Would clients leave us if we stopped this service?</li>
+<li>Can we fix it in 90 days or is it fundamentally broken?</li>
+</ul>
+</div>
+<div class="warning-box">
+<h4>⚠️ Don't Fall for Sunk Cost Fallacy</h4>
+<p>"We've always done this" is not a reason to continue. Be ruthless about cutting underperformers.</p>
+</div>
+</div>
+</div>
+<div class="question-card">
+<span class="question-number">10</span>
+<span class="question-text">What does success look like in 12 months specifically?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Define Success Clearly (All Partners Must Agree):</h4>
+<div class="metric-grid">
+<div class="metric-card">
+<div class="metric-label">Revenue</div>
+<div class="metric-value">₹30 Cr</div>
+<p>From ₹8 Cr today</p>
+</div>
+<div class="metric-card">
+<div class="metric-label">Profitability</div>
+<div class="metric-value">10%</div>
+<p>Net profit margin</p>
+</div>
+<div class="metric-card">
+<div class="metric-label">Clients</div>
+<div class="metric-value">100+</div>
+<p>Active paying clients</p>
+</div>
+<div class="metric-card">
+<div class="metric-label">Team Size</div>
+<div class="metric-value">30-40</div>
+<p>Full-time employees</p>
+</div>
+</div>
+<h4>Non-Financial Success Metrics:</h4>
+<ul>
+<li>TMS and Academy fully launched and adopted</li>
+<li>External funding secured (₹2-3 Cr from angels/VCs)</li>
+<li>Strong management team in place (less founder dependency)</li>
+<li>Brand recognition: Top 3 in corporate L&amp;D space</li>
+<li>Personal: Partners taking market-rate salaries, work-life balance improved</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- SLIDE 14: Key Questions - Operational -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="14" role="group">
+<div class="slide-header">
+<div class="slide-number">SECTION 05 - PART 3</div>
+<div class="slide-title">Key Questions to Answer</div>
+<div class="slide-subtitle">Operational &amp; Execution Clarity</div>
+</div>
+<div class="content-section">
+<h2>Operational Questions</h2>
+<div class="question-card">
+<span class="question-number">11</span>
+<span class="question-text">Who is responsible for what, exactly? Clear accountability needed.</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Create RACI Matrix (Must Complete in Meeting):</h4>
+<p style="margin-bottom: 10px;"><strong>RACI:</strong> Responsible (does the work), Accountable (final approval), Consulted (input required), Informed (kept updated)</p>
+<table style="margin-top: 20px;">
+<thead>
+<tr>
+<th>Area / Decision</th>
+<th>Partner 1</th>
+<th>Partner 2</th>
+<th>Partner 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overall P&amp;L</td>
+<td>A</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Sales &amp; Business Development</td>
+<td>R, A</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Operations &amp; Delivery</td>
+<td>C</td>
+<td>R, A</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Technology &amp; Product</td>
+<td>I</td>
+<td>C</td>
+<td>R, A</td>
+</tr>
+<tr>
+<td>Finance &amp; Fundraising</td>
+<td>R, A</td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr>
+<td>HR &amp; Team Management</td>
+<td>C</td>
+<td>R, A</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-box" style="margin-top: 20px;">
+<h4>Critical: One Person Must Be "Accountable" for Each Area</h4>
+<p>If everyone is accountable, no one is accountable. Avoid "we'll all do it together" for important decisions.</p>
+</div>
+</div>
+</div>
+<div class="question-card">
+<span class="question-number">12</span>
+<span class="question-text">How do we resolve disagreements between partners?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Establish Decision-Making Protocol:</h4>
+<div class="two-column">
+<div class="column-box">
+<h4>Level 1: Consensus Decisions</h4>
+<p><strong>Requires all partners to agree:</strong></p>
+<ul>
+<li>Capital expenditure &gt;₹5 lakhs</li>
+<li>New business vertical launch</li>
+<li>Partner compensation changes</li>
+<li>Equity dilution/new investors</li>
+<li>Company sale or exit</li>
+</ul>
+</div>
+<div class="column-box">
+<h4>Level 2: Majority Decisions</h4>
+<p><strong>Requires 2 out of 3 partners:</strong></p>
+<ul>
+<li>Senior hiring/firing</li>
+<li>Pricing strategy changes</li>
+<li>Major client contracts</li>
+<li>Marketing spend &gt;₹2 lakhs</li>
+<li>Office relocation</li>
+</ul>
+</div>
+</div>
+<div class="column-box" style="margin-top: 20px;">
+<h4>Level 3: Individual Authority</h4>
+<p><strong>Area owner decides independently:</strong></p>
+<ul>
+<li>Day-to-day operations within budget</li>
+<li>Team management (within approved headcount)</li>
+<li>Vendor selection &lt;₹1 lakh</li>
+<li>Client delivery decisions</li>
+</ul>
+</div>
+<div class="warning-box" style="margin-top: 20px;">
+<h4>⚠️ Deadlock Resolution Mechanism</h4>
+<p><strong>If partners can't agree on Level 1 decisions:</strong></p>
+<ul>
+<li><strong>Step 1:</strong> 48-hour cooling off period, then re-discuss</li>
+<li><strong>Step 2:</strong> Bring in advisory board member for input</li>
+<li><strong>Step 3:</strong> Professional mediator (pre-decided person)</li>
+<li><strong>Step 4:</strong> Refer to shareholders' agreement clause (must be documented)</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="question-card">
+<span class="question-number">13</span>
+<span class="question-text">What happens if one partner wants to exit?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Document Exit Mechanisms NOW (Don't Wait for Crisis):</h4>
+<h4>Scenario 1: Voluntary Exit (Partner Wants Out)</h4>
+<ul>
+<li><strong>Notice Period:</strong> 6 months written notice required</li>
+<li><strong>Valuation Method:</strong>
+<ul>
+<li>Option A: Last external funding round valuation</li>
+<li>Option B: 3x average EBITDA of last 2 years</li>
+<li>Option C: Independent valuation by mutually agreed CA</li>
+</ul>
+</li>
+<li><strong>Payment Terms:</strong> 30% upfront, balance over 24 months</li>
+<li><strong>Right of First Refusal:</strong> Remaining partners can buy shares before external sale</li>
+</ul>
+<h4>Scenario 2: Forced Exit (Underperformance/Misconduct)</h4>
+<ul>
+<li><strong>Grounds for Removal:</strong>
+<ul>
+<li>Fraud or criminal activity</li>
+<li>Breach of fiduciary duty</li>
+<li>Extended absence (&gt;3 months without consent)</li>
+<li>Consistent underperformance (defined metrics)</li>
+</ul>
+</li>
+<li><strong>Process:</strong> 2 out of 3 partners vote + 30 days notice</li>
+<li><strong>Valuation:</strong> 20% discount to fair market value (penalty for cause)</li>
+</ul>
+<h4>Scenario 3: Death or Disability</h4>
+<ul>
+<li><strong>Insurance:</strong> Key person insurance on each partner (₹2-5 Cr coverage)</li>
+<li><strong>Buy-Sell Agreement:</strong> Company buys back shares at fair value</li>
+<li><strong>Family Support:</strong> Payment to family over 36 months</li>
+</ul>
+<div class="highlight-box" style="margin-top: 20px;">
+<h4>Action Item: Draft Shareholders' Agreement This Month</h4>
+<p>Work with a corporate lawyer to document all exit scenarios. Cost: ₹50K-1L. Worth every rupee to prevent future disputes.</p>
+</div>
+</div>
+</div>
+<div class="question-card">
+<span class="question-number">14</span>
+<span class="question-text">How do we make hiring/firing decisions?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Hiring Framework:</h4>
+<div class="two-column">
+<div class="column-box">
+<h4>Senior Roles (&gt;₹10L salary)</h4>
+<ul>
+<li>All partners interview</li>
+<li>Majority decision required</li>
+<li>Formal offer letter with 3-month probation</li>
+<li>Clear KPIs defined before joining</li>
+</ul>
+</div>
+<div class="column-box">
+<h4>Junior Roles (&lt;₹10L salary)</h4>
+<ul>
+<li>Hiring manager decides</li>
+<li>Inform other partners</li>
+<li>Stay within approved headcount</li>
+<li>HR manager can approve</li>
+</ul>
+</div>
+</div>
+<h4>Firing Framework:</h4>
+<ul>
+<li><strong>Performance Issues:</strong>
+<ul>
+<li>30-day PIP (Performance Improvement Plan)</li>
+<li>Weekly check-ins with clear metrics</li>
+<li>If no improvement, 1-month notice or pay</li>
+</ul>
+</li>
+<li><strong>Misconduct:</strong>
+<ul>
+<li>Immediate suspension pending investigation</li>
+<li>Partner consultation within 48 hours</li>
+<li>Termination with cause (no notice pay)</li>
+</ul>
+</li>
+<li><strong>Layoffs (Economic):</strong>
+<ul>
+<li>All partners must approve</li>
+<li>Severance: 1 month per year of service</li>
+<li>Outplacement support</li>
+</ul>
+</li>
+</ul>
+<div class="highlight-box">
+<h4>Document Everything</h4>
+<p>Every hiring and firing decision must be documented with reasons, approvals, and terms. Prevents legal issues later.</p>
+</div>
+</div>
+</div>
+<div class="question-card">
+<span class="question-number">15</span>
+<span class="question-text">What's our decision-making process for investments &gt;₹5 lakhs?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Investment Approval Process:</h4>
+<div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 15px 0;">
+<h4 style="margin-top: 0;">Step 1: Proposal (Owner submits)</h4>
+<ul>
+<li>What is the investment and why is it needed?</li>
+<li>Expected ROI and payback period</li>
+<li>Alternative options considered</li>
+<li>Risk assessment</li>
+</ul>
+<h4>Step 2: Review (All partners, 3-day window)</h4>
+<ul>
+<li>Each partner reviews proposal</li>
+<li>Questions and concerns raised</li>
+<li>Financial modeling reviewed</li>
+</ul>
+<h4>Step 3: Decision (Partner meeting)</h4>
+<ul>
+<li>Unanimous approval required for &gt;₹5 lakhs</li>
+<li>Document decision and rationale</li>
+<li>Set milestones and review dates</li>
+</ul>
+<h4>Step 4: Execution &amp; Tracking</h4>
+<ul>
+<li>Assigned owner implements</li>
+<li>Monthly progress updates</li>
+<li>ROI tracking after 6 months</li>
+</ul>
+</div>
+<h4>Fast-Track Approval (Emergency Situations):</h4>
+<ul>
+<li>WhatsApp poll with 24-hour response window</li>
+<li>If unanimous approval, proceed immediately</li>
+<li>Formal documentation within 48 hours</li>
+<li>Use only for genuine emergencies (client requirement, regulatory, etc.)</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- SLIDE 15: Key Questions - Team -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="15" role="group">
+<div class="slide-header">
+<div class="slide-number">SECTION 05 - PART 4</div>
+<div class="slide-title">Key Questions to Answer</div>
+<div class="slide-subtitle">Team &amp; People Clarity</div>
+</div>
+<div class="content-section">
+<h2>Team Questions</h2>
+<div class="question-card">
+<span class="question-number">16</span>
+<span class="question-text">Are the people we moved from MM to Trebound happy?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Why This Matters Critically:</h4>
+<ul>
+<li>Unhappy team members are productivity drains</li>
+<li>They'll leave at the worst possible time</li>
+<li>Negative sentiment spreads quickly in small teams</li>
+<li>Transition trauma can last months if not addressed</li>
+</ul>
+<h4>Immediate Action Required:</h4>
+<div class="highlight-box">
+<strong>Within 7 Days: Conduct 1-on-1 Check-ins</strong>
+<p>Each partner should meet every transferred employee individually and ask:</p>
+<ul>
+<li>How are you feeling about the transition?</li>
+<li>What's working well in the new structure?</li>
+<li>What's not working? What would you change?</li>
+<li>Do you have clarity on your role and expectations?</li>
+<li>Any personal concerns (compensation, career growth, etc.)?</li>
+</ul>
+</div>
+<h4>Red Flags to Watch For:</h4>
+<ul>
+<li>Decreased productivity or engagement</li>
+<li>Increased sick leaves or tardiness</li>
+<li>Complaints about lack of clarity</li>
+<li>LinkedIn profile suddenly "open to opportunities"</li>
+<li>Negative body language in meetings</li>
+</ul>
+<h4>Retention Actions:</h4>
+<ul>
+<li><strong>Clarity:</strong> Provide clear role descriptions and KPIs</li>
+<li><strong>Compensation:</strong> Ensure fair pay vs. previous role</li>
+<li><strong>Growth:</strong> Show career path in new structure</li>
+<li><strong>Inclusion:</strong> Involve in decision-making where appropriate</li>
+<li><strong>Appreciation:</strong> Recognize contributions publicly</li>
+</ul>
+</div>
+</div>
+<div class="question-card">
+<span class="question-number">17</span>
+<span class="question-text">Do we have the right team for the next 6 months?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Gap Analysis Exercise:</h4>
+<table style="margin-top: 15px;">
+<thead>
+<tr>
+<th>Role / Skill Needed</th>
+<th>Current State</th>
+<th>Gap</th>
+<th>Action</th>
+<th>Timeline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Technology Lead</td>
+<td>Missing</td>
+<td>Critical</td>
+<td>Hire immediately</td>
+<td>Month 1</td>
+</tr>
+<tr>
+<td>Sales Manager</td>
+<td>Covered by partners</td>
+<td>Important</td>
+<td>Hire dedicated</td>
+<td>Month 4</td>
+</tr>
+<tr>
+<td>Operations Manager</td>
+<td>Partial coverage</td>
+<td>Important</td>
+<td>Promote + hire</td>
+<td>Month 4</td>
+</tr>
+<tr>
+<td>Content Creator (Academy)</td>
+<td>Missing</td>
+<td>Important</td>
+<td>Freelance → FT</td>
+<td>Month 3</td>
+</tr>
+<tr>
+<td>Customer Success</td>
+<td>Ad-hoc</td>
+<td>Moderate</td>
+<td>Formalize role</td>
+<td>Month 5</td>
+</tr>
+</tbody>
+</table>
+<h4>Team Capacity Assessment:</h4>
+<ul>
+<li><strong>Current capacity:</strong> Can handle ₹8-10 Cr revenue</li>
+<li><strong>Target capacity:</strong> Need to handle ₹14 Cr in 6 months</li>
+<li><strong>Gap:</strong> 40% more capacity needed</li>
+<li><strong>Solution:</strong> 3-4 strategic hires + process automation</li>
+</ul>
+</div>
+</div>
+<div class="question-card">
+<span class="question-number">18</span>
+<span class="question-text">Who are our critical team members we can't afford to lose?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Identify Top 5 Critical Employees (Not Partners):</h4>
+<div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 15px 0;">
+<p><strong>Criteria for "Critical":</strong></p>
+<ul>
+<li>Has deep client relationships that would be hard to replace</li>
+<li>Possesses unique skills or knowledge not easily transferable</li>
+<li>Manages important operations that would fail without them</li>
+<li>High performer who delivers exceptional results consistently</li>
+</ul>
+</div>
+<h4>Retention Plan for Critical Employees:</h4>
+<div class="two-column">
+<div class="column-box">
+<h4>Financial Incentives</h4>
+<ul>
+<li>10-15% raise (if not given recently)</li>
+<li>Performance bonuses tied to company goals</li>
+<li>ESOPs (1-2% equity over 4 years)</li>
+<li>Retention bonus (paid after 12 months)</li>
+</ul>
+</div>
+<div class="column-box">
+<h4>Non-Financial Incentives</h4>
+<ul>
+<li>Promotion with increased responsibility</li>
+<li>Professional development budget</li>
+<li>Flexible work arrangements</li>
+<li>Involvement in strategic decisions</li>
+</ul>
+</div>
+</div>
+<h4>Risk Mitigation (If They Leave):</h4>
+<ul>
+<li><strong>Documentation:</strong> Ensure all processes, client info, and knowledge is documented</li>
+<li><strong>Cross-training:</strong> At least one backup person knows their work</li>
+<li><strong>Notice period:</strong> 3-month notice in contract</li>
+<li><strong>Garden leave:</strong> Pay for notice period but don't allow them to work (prevents poaching)</li>
+</ul>
+</div>
+</div>
+<div class="question-card">
+<span class="question-number">19</span>
+<span class="question-text">What's our employer value proposition to attract talent?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Why Top Talent Should Choose Trebound:</h4>
+<div class="success-box">
+<h4>Current Strengths (Leverage These)</h4>
+<ul>
+<li><strong>Growth Stage Company:</strong> Join a rocketship (₹8 Cr → ₹100 Cr journey)</li>
+<li><strong>Equity Opportunity:</strong> Early employees can get meaningful ownership</li>
+<li><strong>Impact:</strong> Your work directly influences company direction</li>
+<li><strong>Learning:</strong> Wear multiple hats, learn fast, build diverse skills</li>
+<li><strong>Mission:</strong> Improving corporate learning and employee development in India</li>
+</ul>
+</div>
+<div class="warning-box">
+<h4>Current Weaknesses (Address Honestly)</h4>
+<ul>
+<li><strong>Compensation:</strong> May be 10-20% below large companies (offset with ESOPs)</li>
+<li><strong>Stability:</strong> Early-stage risk (be transparent about this)</li>
+<li><strong>Resources:</strong> Lean team, need to be scrappy</li>
+<li><strong>Processes:</strong> Still building systems, can be chaotic</li>
+</ul>
+</div>
+<h4>Employer Brand Building (Next 6 Months):</h4>
+<ul>
+<li>Active LinkedIn presence showcasing team and culture</li>
+<li>Employee testimonials and success stories</li>
+<li>Clear career progression frameworks</li>
+<li>Transparent communication about company vision</li>
+<li>Competitive benefits package within budget constraints</li>
+</ul>
+</div>
+</div>
+<div class="question-card">
+<span class="question-number">20</span>
+<span class="question-text">How do we retain people given cash constraints?</span>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+<h4>Low-Cost / High-Impact Retention Strategies:</h4>
+<div class="two-column">
+<div class="column-box">
+<h4>Cost: Zero</h4>
+<ul>
+<li><strong>Recognition:</strong> Public appreciation, awards, shoutouts</li>
+<li><strong>Autonomy:</strong> Give ownership and decision-making power</li>
+<li><strong>Growth:</strong> Mentorship, stretch projects, skill development</li>
+<li><strong>Transparency:</strong> Share financials, involve in strategy</li>
+<li><strong>Culture:</strong> Fun team events, celebrations, good vibes</li>
+</ul>
+</div>
+<div class="column-box">
+<h4>Cost: Low (₹5-10K per person)</h4>
+<ul>
+<li><strong>Learning:</strong> Online course subscriptions, conference tickets</li>
+<li><strong>Flexibility:</strong> Work from home, flexible hours</li>
+<li><strong>Wellness:</strong> Gym memberships, health checkups</li>
+<li><strong>Food:</strong> Monthly team lunches, snacks in office</li>
+<li><strong>Gifts:</strong> Birthdays, anniversaries, achievements</li>
+</ul>
+</div>
+</div>
+<h4>ESOPs as Retention Tool:</h4>
+<ul>
+<li>Allocate 10-15% of company for employee stock options</li>
+<li>Grant 0.25-1% to key employees</li>
+<li>4-year vesting with 1-year cliff</li>
+<li>Make it tangible: Show potential value if company reaches ₹100 Cr</li>
+</ul>
+<div class="highlight-box">
+<h4>Most Important: Make Them Feel Valued</h4>
+<p>Money is important, but feeling appreciated, having growth opportunities, and being part of something meaningful matters more for many people.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SLIDE 16: Success Metrics Dashboard -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="16" role="group">
+<div class="slide-header">
+<div class="slide-number">SECTION 06</div>
+<div class="slide-title">Success Metrics &amp; KPIs</div>
+<div class="slide-subtitle">How We'll Measure Progress</div>
+</div>
+<div class="content-section">
+<h2>Weekly Metrics (Track Religiously)</h2>
+<div class="metric-grid">
+<div class="metric-card">
+<div class="metric-label">Cash in Bank</div>
+<div class="metric-value">Track</div>
+<p>Know your runway at all times</p>
+</div>
+<div class="metric-card">
+<div class="metric-label">Revenue Booked</div>
+<div class="metric-value">vs Target</div>
+<p>Are we on track this month?</p>
+</div>
+<div class="metric-card">
+<div class="metric-label">Pipeline Value</div>
+<div class="metric-value">3x Target</div>
+<p>Healthy pipeline coverage</p>
+</div>
+<div class="metric-card">
+<div class="metric-label">Collections</div>
+<div class="metric-value">vs Invoicing</div>
+<p>Cash flow health check</p>
+</div>
+</div>
+<h2>Monthly Metrics</h2>
+<div class="priority-card">
+<h4>Financial Health</h4>
+<ul>
+<li><strong>Revenue by Service Line:</strong> Which products are growing/declining?</li>
+<li><strong>Gross Margins by Service:</strong> Where are we most profitable?</li>
+<li><strong>Burn Rate:</strong> Are we staying within ₹5-6L/month ceiling?</li>
+<li><strong>Runway:</strong> How many months of cash do we have?</li>
+</ul>
+<h4>Customer Health</h4>
+<ul>
+<li><strong>Client Retention Rate:</strong> Target 95%+ monthly</li>
+<li><strong>New Client Acquisition:</strong> How many new logos added?</li>
+<li><strong>Revenue per Client:</strong> Is wallet share increasing?</li>
+<li><strong>NPS Score:</strong> Client satisfaction tracking</li>
+</ul>
+<h4>Operational Efficiency</h4>
+<ul>
+<li><strong>Delivery Quality:</strong> Client feedback scores</li>
+<li><strong>Team Utilization:</strong> Are people working on billable vs. non-billable?</li>
+<li><strong>Sales Conversion Rate:</strong> Pipeline → closed deals %</li>
+<li><strong>Project Profitability:</strong> Actual vs. estimated margins</li>
+</ul>
+<h4>Team Health</h4>
+<ul>
+<li><strong>Employee Satisfaction:</strong> Monthly pulse surveys</li>
+<li><strong>Attrition Rate:</strong> Who's leaving and why?</li>
+<li><strong>Hiring Progress:</strong> Open roles vs. filled positions</li>
+<li><strong>Performance Reviews:</strong> OKR tracking for each team member</li>
+</ul>
+</div>
+<h2>Quarterly Metrics</h2>
+<div class="roadmap-card">
+<h4>Strategic Progress</h4>
+<table>
+<thead>
+<tr>
+<th>Initiative</th>
+<th>Q1 Target</th>
+<th>Q2 Target</th>
+<th>Status Tracking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TMS Launch</td>
+<td>Beta with 5 clients</td>
+<td>30 active clients</td>
+<td>Weekly updates</td>
+</tr>
+<tr>
+<td>Trebound Academy</td>
+<td>Platform ready, pilot</td>
+<td>10 paying clients</td>
+<td>Monthly reviews</td>
+</tr>
+<tr>
+<td>Fundraising</td>
+<td>FnF: ₹50L closed</td>
+<td>Angels: ₹2-3 Cr</td>
+<td>Pipeline tracking</td>
+</tr>
+<tr>
+<td>Profitability</td>
+<td>-₹15L (reducing loss)</td>
+<td>Breakeven</td>
+<td>Monthly P&amp;L</td>
+</tr>
+</tbody>
+</table>
+<h4>Market Position</h4>
+<ul>
+<li><strong>Market Share Estimates:</strong> Where do we stand vs. competitors?</li>
+<li><strong>Brand Recognition:</strong> Surveys, media mentions, inbound leads</li>
+<li><strong>Competitive Wins/Losses:</strong> Track where we're winning/losing deals</li>
+<li><strong>Pricing Power:</strong> Are clients accepting our rates or pushing back?</li>
+</ul>
+<h4>Team Capability</h4>
+<ul>
+<li><strong>Skill Gap Analysis:</strong> What capabilities are we missing?</li>
+<li><strong>Leadership Pipeline:</strong> Who's ready for bigger roles?</li>
+<li><strong>Training Investment:</strong> ₹ spent per employee on development</li>
+<li><strong>Succession Planning:</strong> Backup for each critical role</li>
+</ul>
+</div>
+<div class="success-box">
+<h4>Dashboard Setup (Month 1 Action Item)</h4>
+<p>Create a shared Google Sheet or use a tool like Geckoboard/Klipfolio to visualize all these metrics in real-time. Partners should review this dashboard weekly.</p>
+</div>
+</div>
+</div>
+<!-- SLIDE 17: Critical Success Factors & Risks -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="17" role="group">
+<div class="slide-header">
+<div class="slide-number">SECTION 07</div>
+<div class="slide-title">Must-Win Battles &amp; Risk Mitigation</div>
+<div class="slide-subtitle">What Absolutely Must Go Right</div>
+</div>
+<div class="content-section">
+<h2>Must-Win Battles (Next 6 Months)</h2>
+<div class="success-box">
+<div class="priority-title">
+<span class="priority-icon">1</span>
+                        Financial Stability - Non-Negotiable
+                    </div>
+<h4>Success Criteria:</h4>
+<ul>
+<li>Close FnF round (₹50-75 lakhs) by Month 3</li>
+<li>Achieve breakeven (No Profit No Loss) by Month 6</li>
+<li>Zero payment defaults to vendors/employees</li>
+<li>Maintain minimum ₹10 lakh emergency reserve</li>
+</ul>
+<h4>If We Fail:</h4>
+<p style="color: #d63031; font-weight: 600;">Company survival at risk. Must hit these financial targets or nothing else matters.</p>
+</div>
+<div class="success-box">
+<div class="priority-title">
+<span class="priority-icon">2</span>
+                        Client Retention - Protect the Base
+                    </div>
+<h4>Success Criteria:</h4>
+<ul>
+<li>Maintain 95%+ retention of top 20 clients</li>
+<li>Increase wallet share (avg 3+ services per client)</li>
+<li>Collect 20+ testimonials and case studies</li>
+<li>Zero major client complaints or escalations</li>
+</ul>
+<h4>If We Fail:</h4>
+<p style="color: #d63031; font-weight: 600;">New business can't compensate for losing existing clients. Revenue will decline, not grow.</p>
+</div>
+<div class="success-box">
+<div class="priority-title">
+<span class="priority-icon">3</span>
+                        Product-Market Fit - TMS &amp; Academy
+                    </div>
+<h4>Success Criteria:</h4>
+<ul>
+<li>TMS: 30+ clients using actively by Month 6</li>
+<li>Academy: 10+ corporate clients with 80%+ satisfaction</li>
+<li>Combined revenue: ₹70 lakhs from new products</li>
+<li>Positive client feedback and referrals</li>
+</ul>
+<h4>If We Fail:</h4>
+<p style="color: #d63031; font-weight: 600;">₹100 Cr target becomes impossible. Need scalable products to achieve growth ambition.</p>
+</div>
+<div class="success-box">
+<div class="priority-title">
+<span class="priority-icon">4</span>
+                        Team Cohesion - Keep Everyone Aligned
+                    </div>
+<h4>Success Criteria:</h4>
+<ul>
+<li>Zero regrettable attrition (keep all critical team members)</li>
+<li>Clear roles and responsibilities (no confusion)</li>
+<li>Aligned incentives and performance targets</li>
+<li>Team satisfaction score: 7+/10</li>
+</ul>
+<h4>If We Fail:</h4>
+<p style="color: #d63031; font-weight: 600;">Internal dysfunction will sink the company faster than any external threat.</p>
+</div>
+<h2 style="margin-top: 40px;">Key Risk Mitigation</h2>
+<div class="priority-card">
+<h4>Risk 1: Cash Flow Crisis</h4>
+<div class="two-column">
+<div class="column-box">
+<h4>Warning Signs</h4>
+<ul>
+<li>Runway drops below 4 months</li>
+<li>Collections slowing down</li>
+<li>Missing revenue targets 2 months in row</li>
+<li>Unexpected expenses emerge</li>
+</ul>
+</div>
+<div class="column-box">
+<h4>Mitigation Actions</h4>
+<ul>
+<li>Weekly cash flow monitoring</li>
+<li>₹10 lakh emergency reserve (untouchable)</li>
+<li>Pre-approved credit line with bank</li>
+<li>Contingency cost-cutting plan ready</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="priority-card">
+<h4>Risk 2: Partner Misalignment</h4>
+<div class="two-column">
+<div class="column-box">
+<h4>Warning Signs</h4>
+<ul>
+<li>Frequent disagreements on decisions</li>
+<li>Partners talking past each other</li>
+<li>Unilateral decisions without consultation</li>
+<li>Different visions for company future</li>
+</ul>
+</div>
+<div class="column-box">
+<h4>Mitigation Actions</h4>
+<ul>
+<li>Monthly partner offsites</li>
+<li>Clear decision framework (documented)</li>
+<li>Professional mediator on retainer</li>
+<li>Shareholders' agreement in place</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="priority-card">
+<h4>Risk 3: Key Client Loss</h4>
+<div class="two-column">
+<div class="column-box">
+<h4>Warning Signs</h4>
+<ul>
+<li>Top client reduces engagement</li>
+<li>Decision-maker turnover at client</li>
+<li>Competitor actively targeting our clients</li>
+<li>Declining NPS scores</li>
+</ul>
+</div>
+<div class="column-box">
+<h4>Mitigation Actions</h4>
+<ul>
+<li>Client diversification strategy</li>
+<li>Dedicated account management</li>
+<li>Early warning system (health scores)</li>
+<li>Relationship with multiple stakeholders</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="priority-card">
+<h4>Risk 4: Technology Delays</h4>
+<div class="two-column">
+<div class="column-box">
+<h4>Warning Signs</h4>
+<ul>
+<li>TMS/Academy development behind schedule</li>
+<li>Tech hire takes longer than expected</li>
+<li>Platform bugs affecting user experience</li>
+<li>Integration issues with third parties</li>
+</ul>
+</div>
+<div class="column-box">
+<h4>Mitigation Actions</h4>
+<ul>
+<li>Agile development (ship MVPs fast)</li>
+<li>External dev partner as backup</li>
+<li>Prioritized feature list (must-have vs. nice-to-have)</li>
+<li>Weekly tech review meetings</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="priority-card">
+<h4>Risk 5: Regulatory/Compliance Issues</h4>
+<div class="two-column">
+<div class="column-box">
+<h4>Warning Signs</h4>
+<ul>
+<li>MM-Trebound structure unclear</li>
+<li>Contracts not properly documented</li>
+<li>Tax compliance issues emerging</li>
+<li>Employee classification questions</li>
+</ul>
+</div>
+<div class="column-box">
+<h4>Mitigation Actions</h4>
+<ul>
+<li>Proactive legal and tax audit</li>
+<li>Resolve entity structure this quarter</li>
+<li>Standardize all contracts</li>
+<li>Professional advisors on retainer</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SLIDE 18: Meeting Action Items -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="18" role="group">
+<div class="slide-header">
+<div class="slide-number">SECTION 08</div>
+<div class="slide-title">Post-Meeting Action Plan</div>
+<div class="slide-subtitle">What Happens After This Meeting</div>
+</div>
+<div class="content-section">
+<h2>Immediate Actions (Within 48 Hours)</h2>
+<div class="priority-card">
+<ul>
+<li>☐ <strong>Document all decisions</strong> made in this meeting (Owner: Assign)</li>
+<li>☐ <strong>Share meeting notes</strong> with all partners for confirmation and sign-off</li>
+<li>☐ <strong>Create shared project management board</strong> (Notion/Asana/Trello) with all initiatives</li>
+<li>☐ <strong>Set up monthly partner review meetings</strong> - Calendar invites for next 6 months</li>
+<li>☐ <strong>Assign clear ownership</strong> for each strategic initiative</li>
+</ul>
+</div>
+<h2>Week 1 Actions (Within 7 Days)</h2>
+<div class="roadmap-card">
+<h4>Financial</h4>
+<ul>
+<li>☐ Create detailed 6-month financial model with weekly cash flow</li>
+<li>☐ List all loans with amounts, EMIs, and interest rates</li>
+<li>☐ Prepare Friends &amp; Family investor pitch deck</li>
+<li>☐ Create use of funds document (how ₹50-75L will be allocated)</li>
+</ul>
+<h4>People</h4>
+<ul>
+<li>☐ Conduct 1-on-1 check-ins with all MM → Trebound transferred employees</li>
+<li>☐ Finalize tech hire job description and post on LinkedIn, Naukri, AngelList</li>
+<li>☐ Create RACI matrix for partner responsibilities</li>
+<li>☐ Identify top 5 critical employees and create retention plans</li>
+</ul>
+<h4>Products</h4>
+<ul>
+<li>☐ TMS: Make build vs. buy vs. partner decision</li>
+<li>☐ Academy: Finalize business model (B2B certification vs. learning platform)</li>
+<li>☐ Website: Send redesign RFP to 3 agencies</li>
+<li>☐ Select 5 pilot clients for TMS beta</li>
+</ul>
+<h4>Governance</h4>
+<ul>
+<li>☐ Schedule meeting with corporate lawyer for shareholders' agreement</li>
+<li>☐ Document decision-making framework (unanimous vs. majority vs. individual)</li>
+<li>☐ Resolve MM-Trebound entity structure (merger plan or keep separate)</li>
+</ul>
+</div>
+<h2>Month 1 Deliverables (By End of October)</h2>
+<div class="roadmap-card">
+<table>
+<thead>
+<tr>
+<th>Deliverable</th>
+<th>Owner</th>
+<th>Status Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>₹10 lakhs raised from FnF (first tranche)</td>
+<td>Partner 1</td>
+<td>Weekly updates</td>
+</tr>
+<tr>
+<td>Tech hire process initiated (interviews scheduled)</td>
+<td>Partner 2</td>
+<td>Weekly pipeline</td>
+</tr>
+<tr>
+<td>Website redesign agency selected and kickoff done</td>
+<td>Partner 3</td>
+<td>Proposal review</td>
+</tr>
+<tr>
+<td>Organizational chart with clear ownership finalized</td>
+<td>All Partners</td>
+<td>Approved by all</td>
+</tr>
+<tr>
+<td>6-month budget approved and communicated to team</td>
+<td>Partner 1</td>
+<td>Board approval</td>
+</tr>
+<tr>
+<td>TMS pilot clients confirmed (5 companies)</td>
+<td>Partner 2</td>
+<td>Signed agreements</td>
+</tr>
+<tr>
+<td>Client retention strategy document created</td>
+<td>Partner 2</td>
+<td>Reviewed by all</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>Monthly Review Cadence</h2>
+<div class="priority-card">
+<h4>First Monday of Every Month (2-hour meeting)</h4>
+<ul>
+<li><strong>Financial Review (30 min):</strong> Revenue, expenses, burn rate, runway</li>
+<li><strong>Strategic Initiatives (45 min):</strong> TMS, Academy, fundraising progress</li>
+<li><strong>Team &amp; Operations (30 min):</strong> Hiring, retention, key issues</li>
+<li><strong>Decision Items (15 min):</strong> Vote on pending major decisions</li>
+</ul>
+<h4>Weekly Quick Sync (30 minutes, Every Monday)</h4>
+<ul>
+<li>Week's priorities for each partner</li>
+<li>Pipeline review (deals closing this week)</li>
+<li>Urgent issues or blockers</li>
+<li>Quick decisions needed</li>
+</ul>
+</div>
+<div class="success-box">
+<h4>✓ Success = Execution, Not Just Planning</h4>
+<p style="font-size: 18px;">This detailed plan is worthless if not executed. Assign owners, set deadlines, track progress religiously. Make these review meetings non-negotiable.</p>
+</div>
+</div>
+</div>
+<!-- SLIDE 19: Final Recommendations -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="19" role="group">
+<div class="slide-header">
+<div class="slide-number">CLOSING</div>
+<div class="slide-title">Final Recommendations</div>
+<div class="slide-subtitle">Critical Priorities for Success</div>
+</div>
+<div class="content-section">
+<h2>For Tomorrow's Meeting: Start Here</h2>
+<div class="warning-box">
+<h4>⚠️ Meeting Ground Rules</h4>
+<ul>
+<li><strong>Start with brutal honesty</strong> about current state - no sugarcoating</li>
+<li><strong>Focus on the 3 most important things</strong> for next 6 months - don't try to boil the ocean</li>
+<li><strong>Get clear partner alignment</strong> on roles, decision-making, and commitment level</li>
+<li><strong>Set realistic timelines</strong> - better to under-promise and over-deliver</li>
+<li><strong>End with clear action items</strong> and follow-up date</li>
+</ul>
+</div>
+<h2>Top 3 Recommendations (Do These First)</h2>
+<div class="priority-card" style="border-top: 5px solid #00b894;">
+<div class="priority-title" style="color: #00b894;">
+<span class="priority-icon" style="background: #00b894;">1</span>
+                        FINANCIAL FIRST: Raise Capital &amp; Achieve Breakeven
+                    </div>
+<p style="font-size: 18px; margin: 15px 0;"><strong>Why:</strong> Nothing else matters if you run out of cash. Survival first, growth second.</p>
+<h4>Immediate Actions:</h4>
+<ul>
+<li>Finalize FnF pitch deck this week</li>
+<li>Start outreach to 20+ potential investors immediately</li>
+<li>Set monthly burn rate ceiling: ₹5-6 lakhs maximum</li>
+<li>Cut all non-essential expenses starting now</li>
+<li>Create week-by-week cash flow plan for next 6 months</li>
+</ul>
+<div class="highlight-box">
+<strong>Success Metric:</strong> ₹50 lakhs raised by Month 3, Breakeven by Month 6
+                    </div>
+</div>
+<div class="priority-card" style="border-top: 5px solid #6c5ce7;">
+<div class="priority-title" style="color: #6c5ce7;">
+<span class="priority-icon" style="background: #6c5ce7;">2</span>
+                        PRODUCT FOCUS: Launch TMS Well Before Adding More
+                    </div>
+<p style="font-size: 18px; margin: 15px 0;"><strong>Why:</strong> Better to do one thing excellently than three things poorly. TMS has best unit economics.</p>
+<h4>Immediate Actions:</h4>
+<ul>
+<li>Make build vs. partner decision by end of this week</li>
+<li>Select 5 pilot clients with high travel volumes</li>
+<li>Commit to beta launch by Month 2 (no delays)</li>
+<li>Keep Academy development in parallel but secondary priority</li>
+<li>Don't add any new products until TMS proves product-market fit</li>
+</ul>
+<div class="highlight-box">
+<strong>Success Metric:</strong> 30 clients using TMS by Month 6, generating ₹50L revenue
+                    </div>
+</div>
+<div class="priority-card" style="border-top: 5px solid #fd79a8;">
+<div class="priority-title" style="color: #fd79a8;">
+<span class="priority-icon" style="background: #fd79a8;">3</span>
+                        PARTNER CLARITY: Document Roles &amp; Decision-Making NOW
+                    </div>
+<p style="font-size: 18px; margin: 15px 0;"><strong>Why:</strong> Prevents 90% of future conflicts. Alignment is non-negotiable for success.</p>
+<h4>Immediate Actions:</h4>
+<ul>
+<li>Create RACI matrix by end of tomorrow's meeting</li>
+<li>Document decision-making framework (unanimous vs. majority)</li>
+<li>Schedule meeting with lawyer for shareholders' agreement</li>
+<li>Define exit mechanisms for each partner scenario</li>
+<li>Set up monthly partner review meetings (non-negotiable)</li>
+</ul>
+<div class="highlight-box">
+<strong>Success Metric:</strong> Shareholders' agreement signed by Month 2, Zero major partner conflicts
+                    </div>
+</div>
+<h2 style="margin-top: 40px;">Remember: You're at an Inflection Point</h2>
+<div class="highlight-box">
+<p style="font-size: 20px; line-height: 1.8;">The next 6 months will determine whether you build a ₹100 Cr business or remain a ₹10 Cr lifestyle company.</p>
+<p style="font-size: 20px; line-height: 1.8; margin-top: 15px;"><strong>Choose focus over variety, execution over strategy, and profitability over growth.</strong></p>
+</div>
+<h2 style="margin-top: 40px;">Final Wisdom</h2>
+<div class="two-column">
+<div class="column-box">
+<h4>What Got You Here Won't Get You There</h4>
+<ul>
+<li>10 years of survival is impressive</li>
+<li>But to reach ₹100 Cr requires transformation</li>
+<li>Need scalable products, not just services</li>
+<li>Professional management, not just hustle</li>
+<li>External capital, not just bootstrapping</li>
+</ul>
+</div>
+<div class="column-box">
+<h4>Build the Business, Not Just Run It</h4>
+<ul>
+<li>Document everything (processes, IP, knowledge)</li>
+<li>Hire people smarter than you</li>
+<li>Create systems that run without founders</li>
+<li>Make yourself progressively less important</li>
+<li>Build something that outlasts you</li>
+</ul>
+</div>
+</div>
+<div class="stat-highlight" style="margin-top: 40px;">
+                    "From ₹8 Cr to ₹100 Cr in 36 Months"
+                </div>
+<p style="text-align: center; font-size: 24px; color: #666; margin-top: 20px;">
+                    It's ambitious but achievable. Execute with discipline.
+                </p>
+</div>
+</div>
+<!-- SLIDE 20: Thank You -->
+<div aria-hidden="true" aria-roledescription="slide" class="slide" data-slide="20" role="group">
+<div class="slide-header" style="background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);">
+<div class="slide-title" style="font-size: 64px;">Good Luck!</div>
+<div class="slide-subtitle" style="font-size: 24px;">You've got this. Now execute.</div>
+</div>
+<div class="content-section">
+<div class="stat-highlight" style="color: #00b894; margin: 60px 0;">
+                    Let's Build Trebound 2.0
+                </div>
+<div class="metric-grid">
+<div class="metric-card" style="border-left-color: #00b894;">
+<div class="metric-label">Today</div>
+<div class="metric-value" style="color: #00b894;">₹8 Cr</div>
+<p>Annual Revenue</p>
+</div>
+<div class="metric-card" style="border-left-color: #6c5ce7;">
+<div class="metric-label">In 6 Months</div>
+<div class="metric-value" style="color: #6c5ce7;">₹14 Cr</div>
+<p>Run Rate</p>
+</div>
+<div class="metric-card" style="border-left-color: #fd79a8;">
+<div class="metric-label">In 36 Months</div>
+<div class="metric-value" style="color: #fd79a8;">₹100 Cr</div>
+<p>Target Revenue</p>
+</div>
+<div class="metric-card" style="border-left-color: #fdcb6e;">
+<div class="metric-label">Profitability</div>
+<div class="metric-value" style="color: #fdcb6e;">15%+</div>
+<p>Net Margins</p>
+</div>
+</div>
+<div class="success-box" style="margin-top: 60px;">
+<h4 style="margin-top: 0; font-size: 28px; text-align: center;">The Journey Starts Tomorrow</h4>
+<p style="text-align: center; font-size: 20px; margin: 20px 0;">
+                        This presentation is your roadmap. Refer back to it monthly.<br/>
+                        Adjust as needed, but stay focused on the core priorities.
+                    </p>
+</div>
+<p style="text-align: center; font-size: 18px; color: #666; margin-top: 60px;">
+                    Questions? Concerns? Disagreements?<br/>
+                    Discuss them all in tomorrow's meeting.<br/>
+                    Leave with clarity, alignment, and commitment.
+                </p>
+<p style="text-align: center; font-size: 32px; font-weight: 700; color: #667eea; margin-top: 80px;">
+                    🚀 TREBOUND - Building India's Leading Corporate Ecosystem 🚀
+                </p>
+</div>
+</div>
+</div>
+<div class="navigation">
+<button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+<button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+</div>
+<div class="slide-indicator" id="slideIndicator"></div>
+
+<script>
+(function(){
+  function qs(sel, ctx){ return (ctx||document).querySelector(sel); }
+  function qsa(sel, ctx){ return Array.prototype.slice.call((ctx||document).querySelectorAll(sel)); }
+
+  var container = qs('.presentation-container');
+  if(!container){ return; }
+
+  var slides = qsa('.presentation-container .slide');
+  var total = slides.length;
+  var cur = 1;
+
+  var prevBtn = qs('#prevBtn');
+  var nextBtn = qs('#nextBtn');
+  var indicator = qs('.slide-indicator');
+
+  // Build indicator dots
+  function buildDots(){
+    if(!indicator) return;
+    indicator.innerHTML = '';
+    for (let i=1; i<=total; i++){
+      var dot = document.createElement('button');
+      dot.className = 'indicator-dot' + (i===cur ? ' active' : '');
+      dot.type = 'button';
+      dot.setAttribute('role','tab');
+      dot.setAttribute('aria-selected', i===cur ? 'true' : 'false');
+      dot.setAttribute('aria-label', 'Go to slide ' + i);
+      dot.dataset.index = i;
+      dot.addEventListener('click', function(){
+        goToSlide(parseInt(this.dataset.index,10));
+      });
+      indicator.appendChild(dot);
+    }
+  }
+
+  function clamp(n, min, max){ return Math.max(min, Math.min(n, max)); }
+
+  function goToSlide(n, opts){
+    n = clamp(n, 1, total);
+    if (n === cur) return;
+    slides.forEach(function(sl){ sl.classList.remove('active'); sl.setAttribute('aria-hidden','true'); });
+    var target = slides[n-1];
+    if (target){ target.classList.add('active'); target.removeAttribute('aria-hidden'); target.scrollTop = 0; }
+    cur = n;
+    updateUI(opts);
+    try{ history.replaceState(null, '', '#slide-' + cur); }catch(e){}
+  }
+
+  function updateUI(opts){
+    if (prevBtn) prevBtn.disabled = (cur === 1);
+    if (nextBtn) nextBtn.disabled = (cur === total);
+    if (indicator){
+      qsa('.indicator-dot', indicator).forEach(function(dot, i){
+        var active = (i+1) === cur;
+        dot.classList.toggle('active', active);
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+    if(!opts || opts.focus !== false){
+      // focus a safe header within the slide for accessibility
+      var h = qsa('.slide.active h1, .slide.active h2, .slide.active .slide-title')[0];
+      if (h) { try{ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }catch(e){} }
+    }
+  }
+
+  // Buttons
+  if (prevBtn) prevBtn.addEventListener('click', function(){ goToSlide(cur-1); });
+  if (nextBtn) nextBtn.addEventListener('click', function(){ goToSlide(cur+1); });
+
+  // Keyboard controls
+  document.addEventListener('keydown', function(e){
+    if (['INPUT','TEXTAREA','SELECT','BUTTON'].includes((e.target && e.target.tagName)||'')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goToSlide(cur+1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goToSlide(cur-1); }
+    else if (e.key === 'Home') { e.preventDefault(); goToSlide(1); }
+    else if (e.key === 'End') { e.preventDefault(); goToSlide(total); }
+  });
+
+  // Touch swipe (simple)
+  var touchStartX = 0, touchEndX = 0;
+  container.addEventListener('touchstart', function(e){ touchStartX = e.changedTouches[0].screenX; }, {passive:true});
+  container.addEventListener('touchend', function(e){
+    touchEndX = e.changedTouches[0].screenX;
+    var dx = touchEndX - touchStartX;
+    if (Math.abs(dx) > 40){
+      if (dx < 0) goToSlide(cur+1);
+      else goToSlide(cur-1);
+    }
+  }, {passive:true});
+
+  // Hash navigation support
+  function initFromHash(){
+    var m = location.hash && location.hash.match(/slide-(\d+)/);
+    if (m){
+      var idx = parseInt(m[1],10);
+      if (!isNaN(idx)) cur = clamp(idx,1,total);
+    }
+    // Apply initial active state
+    slides.forEach(function(sl, i){
+      if (i === (cur-1)) { sl.classList.add('active'); sl.removeAttribute('aria-hidden'); }
+      else { sl.classList.remove('active'); sl.setAttribute('aria-hidden','true'); }
+    });
+  }
+
+  // Build UI + init
+  initFromHash();
+  buildDots();
+  updateUI({focus:false});
+
+  // Expose small API for debugging
+  window.TreboundDeck = {
+    next: function(){ goToSlide(cur+1); },
+    prev: function(){ goToSlide(cur-1); },
+    go: function(n){ goToSlide(n); },
+    current: function(){ return cur; },
+    total: function(){ return total; }
+  };
+})();
+</script></body>
+</html>
